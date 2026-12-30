@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - `--version` command-line option.
+- `CITATION.cff` and a citation section in the README.
 - The tutorials are now readable pages on the documentation site, including the Virtual Crystallography Lab. They show results and plots. Previously the links downloaded raw notebook files.
 
 ### Changed
@@ -16,6 +17,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A missing or unknown space group now gives an error that names the space group and explains how to fix it.
 - The Experimental Validation tutorial no longer removes `ANISOU` records, which has been unnecessary since 0.2.3.
 - The Virtual Crystallography Lab tutorial now uses fixed random seeds, so its results are reproducible.
+
+### Removed
+- The OpenSSF Best Practices badge in the README, which belonged to `synth-saxs`.
 
 ## [0.2.3] - 2026-12-30
 
