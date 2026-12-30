@@ -9,6 +9,7 @@ Extracted from the [synth-pdb](https://github.com/elkins-lab/synth-pdb) ecosyste
 ## 🧪 Key Features
 
 *   **Diffraction Simulation:** Direct generation of Structure Factors ($F_{calc}$ and $\phi_{calc}$) from atomic coordinates.
+*   **Anomalous Scattering:** Separate structure factors for Friedel mates at any wavelength, for SAD and MAD phasing.
 *   **Gemmi & Reciprocalspaceship:** Leverages standard crystallographic libraries for native FFT integration and MTZ writing.
 *   **Automated Unit Cells:** Transparently computes optimal bounding unit cells for standalone peptides/proteins lacking periodic symmetry constraints.
 

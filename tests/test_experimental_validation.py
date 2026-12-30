@@ -1,11 +1,12 @@
 import os
 import tempfile
 import urllib.request
+import gemmi
 import pytest
 import numpy as np
 import reciprocalspaceship as rs
 from scipy.stats import pearsonr
-from synth_xtal.simulator import simulate_diffraction
+from synth_xtal.simulator import calculate_structure_factors, simulate_diffraction
 
 
 def test_experimental_validation():
@@ -80,3 +81,47 @@ def test_experimental_validation():
                 warnings.simplefilter("ignore", category=RuntimeWarning)
                 corr_fc, _ = pearsonr(f_calc[mask_fc], fc_deposited[mask_fc])
             assert corr_fc > 0.90, f"Correlation with deposited FC is too low: {corr_fc:.3f}"
+
+
+def test_anomalous_differences(tmp_path):
+    """
+    Compare anomalous differences with those measured for lysozyme at a wavelength of 2.0 Å.
+    Uses 2G4P. The signal comes from sulfur and chlorine. A wrong sign gives a negative CC.
+    """
+    pdb_path = str(tmp_path / "2G4P.pdb")
+    sf_path = str(tmp_path / "2G4P-sf.cif")
+    try:
+        urllib.request.urlretrieve("https://files.rcsb.org/download/2G4P.pdb", pdb_path)
+        urllib.request.urlretrieve("https://files.rcsb.org/download/2G4P-sf.cif", sf_path)
+    except Exception as e:
+        pytest.skip(f"Failed to download test data from RCSB: {e}")
+
+    ds = calculate_structure_factors(pdb_path, d_min=2.0, use_bulk_solvent=True, wavelength=2.0)
+    acentric = ds[~ds.label_centrics()["CENTRIC"].to_numpy(dtype=bool)]
+    calculated = {
+        tuple(hkl): difference
+        for hkl, difference in zip(
+            acentric.get_hkls().tolist(),
+            (acentric["FC(+)"] - acentric["FC(-)"]).to_numpy(dtype=np.float64),
+            strict=True,
+        )
+    }
+
+    block = gemmi.as_refln_blocks(gemmi.cif.read(sf_path))[0]
+    asu = gemmi.ReciprocalAsu(block.spacegroup)
+    operations = block.spacegroup.operations()
+    pairs = []
+    for hkl, measured in zip(
+        block.make_miller_array().tolist(),
+        block.make_float_array("pdbx_anom_difference"),
+        strict=True,
+    ):
+        hkl_asu, isym = asu.to_asu(hkl, operations)
+        if np.isfinite(measured) and measured != 0 and tuple(hkl_asu) in calculated:
+            # Even symmetry numbers mean that h was mapped to the Friedel mate
+            pairs.append((calculated[tuple(hkl_asu)], measured if isym % 2 else -measured))
+
+    assert len(pairs) > 5000
+    corr, _ = pearsonr(*np.array(pairs).T)
+    print(f"2G4P: n={len(pairs)} CC of anomalous differences={corr:.3f}")
+    assert corr > 0.7, f"Correlation of anomalous differences is too low: {corr:.3f}"
