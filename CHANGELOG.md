@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `simulate_observations()`, which adds simulated experimental data to calculated structure factors: noisy intensities and amplitudes with uncertainties, missing reflections and R-free flags. A seed makes the result reproducible.
 - The same on the command line, with `--observations`, `--i-over-sigma`, `--completeness`, `--free-fraction` and `--seed`.
 
+### Changed
+- On Python 3.14, NumPy 2.3.2 or later is now required. Older versions don't support Python 3.14 and can silently give wrong results there.
+
 ## [0.3.0] - 2026-12-30
 
 ### Added
