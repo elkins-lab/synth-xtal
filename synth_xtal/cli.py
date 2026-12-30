@@ -1,5 +1,6 @@
 import argparse
 import sys
+
 from .simulator import simulate_diffraction
 
 
