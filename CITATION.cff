@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "synth-xtal: Simulate X-ray crystallography diffraction data from atomic models"
+authors:
+  - family-names: Elkins
+    given-names: George
+doi: 10.5281/zenodo.21133937
+license: MIT
+repository-code: "https://github.com/elkins-lab/synth-xtal"
+url: "https://elkins-lab.github.io/synth-xtal/"
+keywords:
+  - crystallography
+  - x-ray-diffraction
+  - structure-factors
+  - structural-biology
+  - simulation

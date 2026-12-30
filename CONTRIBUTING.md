@@ -22,6 +22,9 @@ Thank you for your interest in contributing to **synth-xtal**! We welcome contri
 ## 🛠 Development Workflow
 
 ### Coding Standards
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+[![Checked with mypy](https://img.shields.io/badge/type%20checked-mypy-blue)](https://mypy-lang.org/)
+
 We use **Ruff** for linting and formatting, and **Mypy** for static type checking. These are enforced via pre-commit hooks.
 
 -   **Linting/Formatting**: `ruff check .` and `ruff format .`

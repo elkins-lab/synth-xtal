@@ -1,13 +1,13 @@
 # synth-xtal
 
-[![codecov](https://codecov.io/gh/elkins-lab/synth-xtal/branch/main/graph/badge.svg)](https://codecov.io/gh/elkins-lab/synth-xtal)
-[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/13300/badge)](https://www.bestpractices.dev/projects/13300)
 [![PyPI version](https://img.shields.io/pypi/v/synth-xtal.svg)](https://pypi.org/project/synth-xtal/)
 [![Python](https://img.shields.io/pypi/pyversions/synth-xtal.svg)](https://pypi.org/project/synth-xtal/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Tests](https://github.com/elkins-lab/synth-xtal/actions/workflows/test.yml/badge.svg)](https://github.com/elkins-lab/synth-xtal/actions/workflows/test.yml)
-[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
-[![Checked with mypy](https://img.shields.io/badge/type%20checked-mypy-blue)](https://mypy-lang.org/)
+[![codecov](https://codecov.io/gh/elkins-lab/synth-xtal/branch/main/graph/badge.svg)](https://codecov.io/gh/elkins-lab/synth-xtal)
+[![Documentation](https://img.shields.io/badge/docs-online-blue.svg)](https://elkins-lab.github.io/synth-xtal/)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21133937-blue)](https://doi.org/10.5281/zenodo.21133937)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/elkins-lab/synth-xtal/blob/main/LICENSE)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/elkins-lab/synth-xtal/blob/main/examples/interactive_tutorials/01_crystallography_basics.ipynb)
 
 **synth-xtal** is a lightweight Python library for simulating X-ray Crystallography diffraction data (structure factors and MTZ files) from input atomic models (PDB/mmCIF files).
 
@@ -85,6 +85,9 @@ Try out `synth-xtal` interactively in Google Colab:
 - **01. Crystallography Basics:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/elkins-lab/synth-xtal/blob/main/examples/interactive_tutorials/01_crystallography_basics.ipynb)
 - **02. Experimental Validation (4LZT):** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/elkins-lab/synth-xtal/blob/main/examples/interactive_tutorials/02_experimental_validation.ipynb)
 - **03. Virtual Crystallography Lab:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/elkins-lab/synth-xtal/blob/main/examples/interactive_tutorials/03_virtual_crystallography_lab.ipynb)
+
+## Citation
+If you use `synth-xtal` in your work, please cite it with the DOI [10.5281/zenodo.21133937](https://doi.org/10.5281/zenodo.21133937), which always leads to the latest version. Each release also has its own DOI on Zenodo.
 
 ## Acknowledgements
 `synth-xtal` was heavily inspired by the educational goals of the larger [synth-pdb](https://github.com/elkins-lab/synth-pdb) ecosystem and relies critically on:
