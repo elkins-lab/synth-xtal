@@ -3,6 +3,7 @@ import tempfile
 import pytest
 import gemmi
 from unittest.mock import patch
+from synth_xtal import __version__
 from synth_xtal.cli import main
 
 
@@ -25,6 +26,14 @@ def create_dummy_pdb(filepath: str):
     model.add_chain(chain)
     st.add_model(model)
     st.write_pdb(filepath)
+
+
+def test_cli_version(capsys):
+    with patch("sys.argv", ["synth-xtal", "--version"]):
+        with pytest.raises(SystemExit) as e:
+            main()
+    assert e.value.code == 0
+    assert capsys.readouterr().out.strip() == f"synth-xtal {__version__}"
 
 
 def test_cli_success():

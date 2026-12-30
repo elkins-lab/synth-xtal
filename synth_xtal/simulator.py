@@ -102,6 +102,16 @@ def simulate_diffraction(
         st.cell = gemmi.UnitCell(dimensions[0], dimensions[1], dimensions[2], 90.0, 90.0, 90.0)
         print(f"New unit cell: {st.cell.a:.2f}, {st.cell.b:.2f}, {st.cell.c:.2f}, 90, 90, 90")
 
+    sg = st.find_spacegroup()
+    if sg is None:
+        name = st.spacegroup_hm.strip()
+        problem = f"Unknown space group '{name}'" if name else "No space group"
+        raise ValueError(
+            f"{problem} in {input_pdb}. The file defines a unit cell, so it also needs a valid "
+            "space group, such as 'P 1' or 'P 21 21 21' (CRYST1 record in PDB files, "
+            "_symmetry.space_group_name_H-M in mmCIF files)."
+        )
+
     # We will use gemmi's DensityCalculatorX and reciprocalspaceship
     # to calculate and write structure factors.
     dc = gemmi.DensityCalculatorX()
@@ -167,8 +177,6 @@ def simulate_diffraction(
         values_m = np.array(asu_data_m.value_array, copy=False)
     else:
         values_m = np.zeros_like(values_p)
-
-    sg = st.find_spacegroup()
 
     print(f"Spacegroup: {sg.hm}, Cell: {st.cell.a}, {st.cell.b}, {st.cell.c}")
     print(f"Generated {len(hkl)} reflections")

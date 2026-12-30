@@ -56,6 +56,7 @@ synth-xtal input.pdb -o simulated.mtz --margin 15.0
 ```
 
 ### CLI Arguments
+- `--version`: Show the installed version.
 - `input`: Path to PDB or mmCIF file.
 - `-o`, `--output`: Save structure factor data to an `.mtz` file (Required).
 - `-d`, `--resolution`: High resolution limit in Ångströms (default: 2.0).

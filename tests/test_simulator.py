@@ -198,3 +198,21 @@ def test_simulate_diffraction_with_invalid_anisou():
         # Verify that the structure factors FC do not contain NaNs
         fc_array = np.array(mtz.column_with_label("FC"))
         assert not np.isnan(fc_array).any()
+
+
+@pytest.mark.parametrize(
+    "spacegroup, message", [("P 99 Z", "Unknown space group 'P 99 Z'"), ("", "No space group")]
+)
+def test_simulate_diffraction_invalid_spacegroup(tmp_path, spacegroup, message):
+    pdb_path = tmp_path / "test.pdb"
+    create_dummy_pdb(str(pdb_path))
+    # Columns 56-66 of the CRYST1 record hold the space group
+    lines = [
+        line[:55] + spacegroup.ljust(11) + line[66:] if line.startswith("CRYST1") else line
+        for line in pdb_path.read_text().splitlines()
+    ]
+    pdb_path.write_text("\n".join(lines) + "\n")
+
+    with pytest.raises(ValueError, match=message):
+        simulate_diffraction(str(pdb_path), str(tmp_path / "test.mtz"))
+    assert not (tmp_path / "test.mtz").exists()

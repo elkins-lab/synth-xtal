@@ -1,13 +1,16 @@
 import argparse
 import sys
 
+from . import __version__
 from .simulator import simulate_diffraction
 
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Simulate X-ray crystallography diffraction data from atomic models."
+        prog="synth-xtal",
+        description="Simulate X-ray crystallography diffraction data from atomic models.",
     )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument("input", type=str, help="Input PDB or mmCIF file.")
     parser.add_argument("-o", "--output", type=str, required=True, help="Output MTZ file path.")
     parser.add_argument(
