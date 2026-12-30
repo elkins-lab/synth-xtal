@@ -51,6 +51,14 @@ def test_cli_success():
         assert os.path.exists(mtz_path)
 
 
+@pytest.mark.parametrize("flags, expected", [([], False), (["--ignore-anisou"], True)])
+def test_cli_ignore_anisou(flags, expected):
+    with patch("synth_xtal.cli.simulate_diffraction") as simulate:
+        with patch("sys.argv", ["synth-xtal", "in.pdb", "-o", "out.mtz", *flags]):
+            main()
+    assert simulate.call_args.kwargs["ignore_anisou"] is expected
+
+
 def test_cli_failure(capsys):
     test_args = ["synth-xtal", "nonexistent.pdb", "-o", "out.mtz"]
 

@@ -12,7 +12,7 @@ Thank you for your interest in contributing to **synth-xtal**! We welcome contri
     ```
 3.  **Install development dependencies**:
     ```bash
-    pip install -e ".[dev,viz,docs]"
+    pip install -e ".[dev,test,docs]"
     ```
 4.  **Install pre-commit hooks**:
     ```bash

@@ -5,6 +5,26 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.3] - Unreleased
+
+**If you simulated multi-model files with version 0.2.0, 0.2.1 or 0.2.2, please recalculate them.** The structure factors were wrong (see below).
+
+### Fixed
+- Multi-model ensembles are now averaged correctly. Previously only the last model contributed to the atomic density, and its density was divided by the number of models.
+- Atoms with low B-factors are now simulated accurately. Sampling errors reached 17% at 2 Å resolution for B = 2 Å² and 5.5% for B = 5 Å². They were negligible at B = 20 Å².
+- Replaced the Science and Validation pages, which described small-angle scattering (SAXS) and reported results that did not come from `synth-xtal`.
+- Equations are now rendered on the documentation site.
+- Added the missing `LICENSE` file (MIT), and replaced the placeholder address in the security policy.
+- Removed the nonexistent `viz` extra from the CI and contributing guide, and added `scipy` to the `test` extra.
+
+### Changed
+- `ANISOU` records are now used by default (`ignore_anisou=False`). Only tensors that are not positive definite are replaced by isotropic B-factors, with a warning. **This changes the results for models with `ANISOU` records.** Pass `ignore_anisou=True` for the previous behavior.
+
+### Added
+- `--ignore-anisou` command-line option.
+- Tests that compare structure factors with direct summation over atoms.
+- Project links, keywords and more classifiers on PyPI. Python 3.10 is now tested in CI.
+
 ## [0.2.2] - 2026-07-02
 
 ### Fixed

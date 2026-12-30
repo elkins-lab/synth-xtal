@@ -1,8 +1,8 @@
 site_name: synth-xtal
 site_url: https://elkins-lab.github.io/synth-xtal
-repo_url: https://github.com/elkins/synth-xtal
-repo_name: elkins/synth-xtal
-site_description: Lightweight Crystallography profile simulation from protein coordinates
+repo_url: https://github.com/elkins-lab/synth-xtal
+repo_name: elkins-lab/synth-xtal
+site_description: Simulate X-ray crystallography diffraction data from atomic models
 site_author: George Elkins
 
 theme:
@@ -21,6 +21,15 @@ nav:
       - Crystallography Basics: tutorials/01_crystallography_basics.ipynb
       - Experimental Validation: tutorials/02_experimental_validation.ipynb
   - Security Policy: SECURITY.md
+
+markdown_extensions:
+  - admonition
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
 
 plugins:
   - search

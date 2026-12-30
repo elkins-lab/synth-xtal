@@ -39,6 +39,11 @@ def main():
         default=45.0,
         help="Bulk solvent B-factor (default: 45.0).",
     )
+    parser.add_argument(
+        "--ignore-anisou",
+        action="store_true",
+        help="Ignore all ANISOU records and use isotropic B-factors.",
+    )
 
     args = parser.parse_args()
 
@@ -51,6 +56,7 @@ def main():
             use_bulk_solvent=args.bulk_solvent,
             k_sol=args.k_sol,
             b_sol=args.b_sol,
+            ignore_anisou=args.ignore_anisou,
         )
     except Exception as e:
         print(f"Error: {e}", file=sys.stderr)
