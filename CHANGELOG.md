@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - `--version` command-line option.
-- The tutorials are now readable pages on the documentation site, including the Virtual Crystallography Lab. Previously the links downloaded raw notebook files.
+- The tutorials are now readable pages on the documentation site, including the Virtual Crystallography Lab. They show results and plots. Previously the links downloaded raw notebook files.
 
 ### Changed
 - The bulk solvent mask now uses Refmac atomic radii instead of van der Waals radii. For reflections with d > 5 Å, the mean R-factor against experimental data for 11 structures improved from 0.212 to 0.192. **This changes results calculated with bulk solvent.**
