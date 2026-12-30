@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The bulk solvent mask now uses Refmac atomic radii instead of van der Waals radii. For reflections with d > 5 Å, the mean R-factor against experimental data for 11 structures improved from 0.212 to 0.192. **This changes results calculated with bulk solvent.**
 - A missing or unknown space group now gives an error that names the space group and explains how to fix it.
 - The Experimental Validation tutorial no longer removes `ANISOU` records, which has been unnecessary since 0.2.3.
+- The Virtual Crystallography Lab tutorial now uses fixed random seeds, so its results are reproducible.
 
 ## [0.2.3] - 2026-12-30
 
