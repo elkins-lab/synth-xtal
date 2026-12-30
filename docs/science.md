@@ -78,10 +78,42 @@ Weak intensities can be negative. Amplitudes are therefore not square roots, but
 
 This model is simplified. The background does not depend on resolution, the reported uncertainties are exactly right, and missing reflections are spread at random instead of in wedges. There are no outliers, ice rings, twinning or radiation damage.
 
-## 7. Limits of validity
+## 7. Anomalous scattering
+
+Close to an absorption edge, the scattering factor of an atom depends on the wavelength and becomes complex:
+
+$$f(s, \lambda) = f_0(s) + f'(\lambda) + i f''(\lambda)$$
+
+The structure factor then has two parts, $A$ from the real terms $f_0 + f'$ and $B$ from $f''$. Both follow from the sum in section 1, and are calculated from separate density maps:
+
+$$F(\mathbf{h}) = A(\mathbf{h}) + i B(\mathbf{h}) \qquad F(-\mathbf{h})^* = A(\mathbf{h}) - i B(\mathbf{h})$$
+
+The Friedel mates $F(\mathbf{h})$ and $F(-\mathbf{h})$ therefore have different amplitudes. The difference reveals the positions of the anomalous scatterers, and is the basis of SAD and MAD phasing. For centric reflections, the amplitudes stay equal.
+
+With a `wavelength` (`--wavelength`), the output has these columns in addition:
+
+| Column | Content |
+|---|---|
+| `FC`, `PHIC` | $A$, which includes $f'$ but not $f''$ |
+| `FC(+)`, `PHIC(+)` | $F(\mathbf{h})$ |
+| `FC(-)`, `PHIC(-)` | $F(-\mathbf{h})^*$, so the phase has the opposite sign to that of $F(-\mathbf{h})$ |
+
+**Values of $f'$ and $f''$** are calculated for every element with the Cromer-Liberman method, as provided by gemmi. It treats atoms as isolated, so it is not accurate within a few eV of an absorption edge, where the chemical environment matters. For data at a peak or inflection point, give values from a fluorescence scan with `anomalous_factors` (`--anomalous-factors`). Both are taken as independent of resolution, and the bulk solvent has no anomalous scattering.
+
+**Simulated observations** include both mates as independent measurements, each with twice the variance of their mean. Anomalous differences are small, typically 1-5% of the amplitude, so noise hides them easily. The table shows the correlation between true and observed differences to 2 Å, for sulfur and chlorine in lysozyme at 2.0 Å wavelength (2G4P) and for 5E1N at 0.9785 Å:
+
+| `i_over_sigma` | `systematic_error` | 2G4P | 5E1N |
+|---|---|---|---|
+| 2 (default) | 0.03 (default) | 0.19 | 0.27 |
+| 10 | 0.03 | 0.51 | 0.69 |
+| 30 | 0.01 | 0.86 | 0.93 |
+
+For phasing, use an `i_over_sigma` well above the default. In an experiment, this corresponds to measuring every reflection many times.
+
+## 8. Limits of validity
 
 - **Perfect data.** `FC` has no noise, no measurement uncertainties and no missing reflections. See section 6 for simulated observations.
-- **No anomalous scattering.** Friedel pairs, $F(\mathbf{h})$ and $F(-\mathbf{h})$, have equal amplitudes.
+- **No anomalous scattering by default.** Friedel mates have equal amplitudes unless a wavelength or anomalous scattering factors are given. See section 7.
 - **Kinematic scattering.** Absorption, extinction, multiple scattering and radiation damage are ignored.
 - **Spherical atoms.** Bonding electrons and lone pairs are not described, which matters only at subatomic resolution.
 - **Input is used as is.** Missing hydrogens, side chains or ordered waters are missing from the structure factors too.
@@ -90,6 +122,7 @@ This model is simplified. The background does not depend on resolution, the repo
 
 - *International Tables for Crystallography*, Volume C, section 6.1.1.
 - Ten Eyck, L. F. (1977). Efficient structure-factor calculation for large molecules by the fast Fourier transform. *Acta Cryst.* A33, 486-492.
+- Cromer, D. T. & Liberman, D. A. (1981). Anomalous dispersion calculations near to and on the long-wavelength side of an absorption edge. *Acta Cryst.* A37, 267-268.
 - French, S. & Wilson, K. (1978). On the treatment of negative intensity observations. *Acta Cryst.* A34, 517-525.
 - Jiang, J.-S. & Brünger, A. T. (1994). Protein hydration observed by X-ray diffraction. *J. Mol. Biol.* 243, 100-115.
 - Wojdyr, M. (2022). GEMMI: A library for structural biology. *J. Open Source Softw.* 7(73), 4200.

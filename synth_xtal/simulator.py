@@ -3,6 +3,7 @@ from __future__ import annotations
 import logging
 import os
 import warnings
+from collections.abc import Mapping
 from typing import TYPE_CHECKING
 
 import gemmi
@@ -114,6 +115,44 @@ def place_in_unit_cell(
     return st
 
 
+def _anomalous_factors(
+    structure: gemmi.Structure,
+    wavelength: float | None,
+    overrides: Mapping[str, tuple[float, float]] | None,
+) -> dict[gemmi.Element, tuple[float, float]]:
+    """Return f' and f'' of the elements in the structure, leaving out those that are zero."""
+    if wavelength is not None and not 0 < wavelength < float("inf"):
+        raise ValueError(f"wavelength must be positive, not {wavelength}")
+
+    given = {}
+    for symbol, factors in (overrides or {}).items():
+        element = gemmi.Element(symbol)
+        if element.name.upper() != symbol.strip().upper() or element.atomic_number == 0:
+            raise ValueError(f"Unknown element '{symbol}' in anomalous_factors")
+        if len(factors) != 2 or not np.all(np.isfinite(factors)):
+            raise ValueError(f"anomalous_factors of {symbol} must be two numbers, f' and f''")
+        given[element.name] = (float(factors[0]), float(factors[1]))
+
+    names = {cra.atom.element.name for model in structure for cra in model.all()}
+    for name in given.keys() - names:
+        warnings.warn(f"anomalous_factors: the model has no {name} atoms", stacklevel=3)
+
+    result = {}
+    for name in sorted(names):
+        element = gemmi.Element(name)
+        factors = (0.0, 0.0)
+        if name in given:
+            factors = given[name]
+        elif wavelength is not None:
+            factors = gemmi.cromer_liberman(element.atomic_number, gemmi.hc / wavelength)
+        if factors != (0.0, 0.0):
+            result[element] = factors
+            logger.info(
+                f"Anomalous scattering of {name}: f' = {factors[0]:.3f}, f'' = {factors[1]:.3f}"
+            )
+    return result
+
+
 def calculate_structure_factors(
     structure: str | os.PathLike[str] | gemmi.Structure,
     d_min: float = 2.0,
@@ -122,6 +161,8 @@ def calculate_structure_factors(
     k_sol: float = 0.35,
     b_sol: float = 45.0,
     ignore_anisou: bool = False,
+    wavelength: float | None = None,
+    anomalous_factors: Mapping[str, tuple[float, float]] | None = None,
 ) -> rs.DataSet:
     """
     Calculate structure factors from an atomic model.
@@ -129,6 +170,9 @@ def calculate_structure_factors(
     If the model has no unit cell, a P 1 cell is generated with the specified margin,
     and the structure factors are those of the model shifted into that cell. Use
     place_in_unit_cell() to get the shifted model.
+
+    With a wavelength or anomalous_factors, anomalous scattering is included, and the
+    result has separate values for the Friedel mates F(h) and F(-h).
 
     Multi-model structures are treated as an ensemble: the structure factors are those
     of the density averaged over all models.
@@ -143,14 +187,26 @@ def calculate_structure_factors(
         b_sol: Bulk solvent B-factor.
         ignore_anisou: Use isotropic B-factors for every atom. By default, only
             tensors that are not positive definite are replaced, with a warning.
+        wavelength: X-ray wavelength in Angstroms. The anomalous scattering factors f' and
+            f'' of all elements are calculated for it with the Cromer-Liberman method. By
+            default, there is no anomalous scattering.
+        anomalous_factors: Values of (f', f'') in electrons by element, for example
+            {"Se": (-8.0, 4.5)}. They replace the calculated values, which are not accurate
+            close to an absorption edge. Without a wavelength, all other elements have no
+            anomalous scattering.
 
     Returns:
         A DataSet indexed by H, K and L, with amplitudes in the column FC and phases in
         degrees in the column PHIC. It also holds the unit cell and space group.
 
+        With anomalous scattering, FC and PHIC include f' but not f''. The columns FC(+),
+        PHIC(+), FC(-) and PHIC(-) include both, for the reflections h and -h. PHIC(-) is
+        the phase of the complex conjugate of F(-h), the convention of reciprocalspaceship,
+        so that it is close to PHIC(+).
+
     Raises:
-        ValueError: If d_min is not positive, or if the structure has no atoms or no
-            valid space group.
+        ValueError: If d_min or wavelength is not positive, if anomalous_factors is not
+            valid, or if the structure has no atoms or no valid space group.
     """
     if not d_min > 0:
         raise ValueError(f"d_min must be positive, not {d_min}")
@@ -177,6 +233,9 @@ def calculate_structure_factors(
             "_symmetry.space_group_name_H-M in mmCIF files)."
         )
 
+    anomalous = wavelength is not None or bool(anomalous_factors)
+    factors = _anomalous_factors(st, wavelength, anomalous_factors)
+
     # We will use gemmi's DensityCalculatorX and reciprocalspaceship
     # to calculate and write structure factors.
     dc = gemmi.DensityCalculatorX()
@@ -193,6 +252,10 @@ def calculate_structure_factors(
         dc.set_refmac_compatible_blur(model)
         blur = max(blur, dc.blur)
     dc.blur = blur
+
+    # f' is a real number that is added to the normal scattering factor
+    for element, (f_prime, _) in factors.items():
+        dc.addends.set(element, f_prime)
 
     # Sum the density of all models. put_model_density_on_grid() can't be used here,
     # because it clears the grid on every call.
@@ -218,6 +281,22 @@ def calculate_structure_factors(
     # Extract Miller indices and complex structure factors
     hkl = np.array(asu_data.miller_array)
     values_p = np.array(asu_data.value_array, copy=False)
+
+    # f'' is imaginary, so its contribution is calculated from a second density map, which
+    # reuses the grid. F(h) = A + iB, and the complex conjugate of F(-h) is A - iB.
+    values_b = np.zeros_like(values_p)
+    if any(f_double_prime for _, f_double_prime in factors.values()):
+        values_p = values_p.copy()
+        f_double_primes = {element.name: value for element, (_, value) in factors.items()}
+        dc.initialize_grid()
+        for model in st:
+            for cra in model.all():
+                value = f_double_primes.get(cra.atom.element.name, 0.0)
+                if value:
+                    dc.add_c_contribution_to_grid(cra.atom, value)
+        dc.grid.symmetrize_sum()
+        f_phi_b = gemmi.transform_map_to_f_phi(dc.grid)
+        values_b = f_phi_b.prepare_asu_data(d_min, unblur=dc.blur).value_array / num_models
 
     if use_bulk_solvent:
         # Calculate bulk solvent mask. The Refmac radii agree better with experimental data
@@ -270,13 +349,28 @@ def calculate_structure_factors(
         },
         spacegroup=sg,
         cell=st.cell,
+        merged=True,
     )
+
+    if anomalous:
+        for sign, values in (
+            ("(+)", values_total + 1j * values_b),
+            ("(-)", values_total - 1j * values_b),
+        ):
+            ds[f"FC{sign}"] = np.abs(values)
+            ds[f"PHIC{sign}"] = np.angle(values, deg=True)
+        ds.wavelength = wavelength
 
     # Assign appropriate MTZ datatypes (e.g. 'F' for amplitudes, 'P' for phases)
     ds.infer_mtz_dtypes(inplace=True)
 
     # Set the dataset as the index (H, K, L)
     ds.set_index(["H", "K", "L"], inplace=True)
+
+    if anomalous:
+        # Centric Friedel mates are equivalent by symmetry. Remove rounding differences.
+        centric = ds.label_centrics()["CENTRIC"].to_numpy(dtype=bool)
+        ds.loc[centric, "FC(-)"] = ds.loc[centric, "FC(+)"].to_numpy()
 
     return ds
 
@@ -290,6 +384,8 @@ def simulate_diffraction(
     k_sol: float = 0.35,
     b_sol: float = 45.0,
     ignore_anisou: bool = False,
+    wavelength: float | None = None,
+    anomalous_factors: Mapping[str, tuple[float, float]] | None = None,
 ) -> None:
     """
     Simulate an MTZ file containing structure factors from a PDB model.
@@ -299,7 +395,8 @@ def simulate_diffraction(
 
     Args:
         input_pdb: Path to the input PDB or mmCIF file.
-        output_mtz: Path of the MTZ file to write (columns FC and PHIC).
+        output_mtz: Path of the MTZ file to write (columns FC and PHIC, and those of the
+            Friedel mates with anomalous scattering).
         d_min: High resolution limit in Angstroms.
         margin: Padding in Angstroms around the model when a unit cell is generated.
         use_bulk_solvent: Add a flat bulk solvent contribution.
@@ -307,6 +404,8 @@ def simulate_diffraction(
         b_sol: Bulk solvent B-factor.
         ignore_anisou: Use isotropic B-factors for every atom. By default, only
             tensors that are not positive definite are replaced, with a warning.
+        wavelength: X-ray wavelength in Angstroms, to include anomalous scattering.
+        anomalous_factors: Values of (f', f'') by element that replace calculated ones.
     """
     ds = calculate_structure_factors(
         input_pdb,
@@ -316,6 +415,8 @@ def simulate_diffraction(
         k_sol=k_sol,
         b_sol=b_sol,
         ignore_anisou=ignore_anisou,
+        wavelength=wavelength,
+        anomalous_factors=anomalous_factors,
     )
     ds.write_mtz(output_mtz)
     logger.info(f"Simulation successful. MTZ written to {output_mtz}")

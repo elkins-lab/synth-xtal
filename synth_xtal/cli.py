@@ -52,6 +52,22 @@ def main():
     )
 
     group = parser.add_argument_group(
+        "anomalous scattering", "Add columns with separate values for Friedel mates."
+    )
+    group.add_argument(
+        "--wavelength",
+        type=float,
+        help="X-ray wavelength in Ångströms, used to calculate f' and f'' of every element.",
+    )
+    group.add_argument(
+        "--anomalous-factors",
+        nargs=3,
+        action="append",
+        metavar=("ELEMENT", "F_PRIME", "F_DOUBLE_PRIME"),
+        help="Set f' and f'' of an element, for example: Se -8.0 4.5. Can be repeated.",
+    )
+
+    group = parser.add_argument_group(
         "simulated observations", "Add noisy intensities and amplitudes, and R-free flags."
     )
     group.add_argument(
@@ -75,6 +91,12 @@ def main():
         help="Fraction of the reflections in the R-free test set (default: 0.05).",
     )
     group.add_argument(
+        "--systematic-error",
+        type=float,
+        help="Error proportional to the intensity (default: 0.03). Lower it for weak anomalous "
+        "signals.",
+    )
+    group.add_argument(
         "--seed",
         type=int,
         help="Seed for the random numbers, to get the same result every time.",
@@ -82,11 +104,20 @@ def main():
 
     args = parser.parse_args()
 
-    names = ("i_over_sigma", "completeness", "free_fraction", "seed")
+    names = ("i_over_sigma", "completeness", "free_fraction", "systematic_error", "seed")
     observation_options = {n: getattr(args, n) for n in names if getattr(args, n) is not None}
     if observation_options and not args.observations:
         option = "--" + next(iter(observation_options)).replace("_", "-")
         parser.error(f"{option} needs --observations")
+
+    anomalous_factors = None
+    if args.anomalous_factors:
+        try:
+            anomalous_factors = {e: (float(a), float(b)) for e, a, b in args.anomalous_factors}
+        except ValueError:
+            parser.error(
+                "--anomalous-factors needs an element and two numbers, such as Se -8.0 4.5"
+            )
 
     # The library only logs its progress. Show it to command-line users.
     logging.basicConfig(format="%(message)s", stream=sys.stdout)
@@ -100,6 +131,8 @@ def main():
             "k_sol": args.k_sol,
             "b_sol": args.b_sol,
             "ignore_anisou": args.ignore_anisou,
+            "wavelength": args.wavelength,
+            "anomalous_factors": anomalous_factors,
         }
         if args.observations:
             ds = calculate_structure_factors(args.input, **options)

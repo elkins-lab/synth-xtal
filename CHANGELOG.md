@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - Unreleased
+
+### Added
+- Anomalous scattering, for SAD and MAD data. With `wavelength=`, `calculate_structure_factors()` and `simulate_diffraction()` calculate f' and f'' of every element, and add separate amplitudes and phases for the Friedel mates: `FC(+)`, `PHIC(+)`, `FC(-)` and `PHIC(-)`. Measured values can be given with `anomalous_factors=`, for example `{"Se": (-8.0, 4.5)}`.
+- `simulate_observations()` adds noisy intensities and amplitudes of both Friedel mates if the input has them: `I(+)`, `I(-)`, `F(+)`, `F(-)` and their uncertainties.
+- `--wavelength`, `--anomalous-factors` and `--systematic-error` on the command line.
+
+### Changed
+- The returned `DataSet` is now marked as merged, so methods such as `stack_anomalous()` accept it. Results without anomalous scattering are unchanged.
+
 ## [0.4.0] - 2026-12-30
 
 ### Added

@@ -10,6 +10,9 @@ if TYPE_CHECKING:
 # Fraction of the reflections, those with the highest resolution, that form the outer shell
 OUTER_SHELL = 0.1
 
+# Suffixes of the columns with the Friedel mates F(h) and F(-h)
+SIGNS = ("(+)", "(-)")
+
 
 def _count_scale(
     intensity: np.ndarray,
@@ -45,6 +48,44 @@ def _count_scale(
     return 10**high / float(intensity[outer].mean())
 
 
+def _french_wilson(
+    data: rs.DataSet, intensity: np.ndarray, sigma: np.ndarray
+) -> tuple[np.ndarray, np.ndarray]:
+    """Estimate amplitudes from intensities, which have a row for each set of measurements.
+
+    All sets are treated together, so that they share the estimate of the mean intensity.
+    Intensities that are NaN give amplitudes that are NaN.
+    """
+    import reciprocalspaceship as rs
+
+    hkl = np.tile(data.get_hkls(), (len(intensity), 1))
+    measured = np.isfinite(intensity.ravel())
+    table = rs.DataSet(
+        {
+            "H": hkl[measured, 0],
+            "K": hkl[measured, 1],
+            "L": hkl[measured, 2],
+            "I": rs.DataSeries(intensity.ravel()[measured], dtype="J"),
+            "SIGI": rs.DataSeries(sigma.ravel()[measured], dtype="Q"),
+        },
+        cell=data.cell,
+        spacegroup=data.spacegroup,
+        merged=True,
+    ).set_index(["H", "K", "L"])
+    estimates = rs.algorithms.scale_merged_intensities(
+        table,
+        "I",
+        "SIGI",
+        output_columns=["FW-I", "FW-SIGI", "FW-F", "FW-SIGF"],
+        # The mean intensity is estimated per bin, which needs enough reflections
+        bins=int(np.clip(measured.sum() // len(intensity) // 100, 1, 100)),
+    )
+    amplitude, amplitude_sigma = np.full((2, intensity.size), np.nan)
+    amplitude[measured] = estimates["FW-F"].to_numpy(dtype=np.float64)
+    amplitude_sigma[measured] = estimates["FW-SIGF"].to_numpy(dtype=np.float64)
+    return amplitude.reshape(intensity.shape), amplitude_sigma.reshape(intensity.shape)
+
+
 def simulate_observations(
     data: rs.DataSet,
     i_over_sigma: float = 2.0,
@@ -63,6 +104,10 @@ def simulate_observations(
     the requested signal-to-noise ratio in the outer shell, which is the 10% of reflections
     with the highest resolution. Weak intensities can be negative, as in real data.
     Amplitudes are estimated from the noisy intensities with the French-Wilson method.
+
+    If the data have the columns FC(+) and FC(-), from a calculation with anomalous
+    scattering, the Friedel mates are simulated as separate measurements. Each has twice
+    the variance of their mean, so i_over_sigma describes the mean, as without them.
 
     Args:
         data: Structure factors from calculate_structure_factors(). Not modified.
@@ -84,6 +129,12 @@ def simulate_observations(
         - FP and SIGFP: observed amplitude and its standard uncertainty
         - FreeR_flag: 0 for the test set and 1 for the working set (CCP4 convention)
 
+        and with anomalous scattering, for both Friedel mates:
+
+        - I(+), SIGI(+), I(-) and SIGI(-): observed intensities
+        - F(+), SIGF(+), F(-) and SIGF(-): observed amplitudes
+
+        Centric reflections have the same values for both mates.
         The observed values are on the same absolute scale as FC.
 
     Raises:
@@ -104,16 +155,37 @@ def simulate_observations(
 
     noise_seed, missing_seed, free_seed = np.random.SeedSequence(seed).spawn(3)
 
-    intensity = data["FC"].to_numpy(dtype=np.float64) ** 2
+    anomalous = "FC(+)" in data and "FC(-)" in data
+    if anomalous:
+        mates = np.array([data[f"FC{sign}"].to_numpy(dtype=np.float64) ** 2 for sign in SIGNS])
+        intensity = mates.mean(axis=0)
+    else:
+        intensity = data["FC"].to_numpy(dtype=np.float64) ** 2
     d_spacing = data.compute_dHKL()["dHKL"].to_numpy(dtype=np.float64)
     outer = d_spacing <= np.quantile(d_spacing, OUTER_SHELL)
 
     # Work in counts, then return to the scale of the input
     scale = _count_scale(intensity, outer, i_over_sigma, background, systematic_error)
-    counts = scale * intensity
-    background_counts = background * counts[outer].mean()
-    sigma = np.sqrt(counts + background_counts + (systematic_error * counts) ** 2) / scale
-    observed = intensity + sigma * np.random.default_rng(noise_seed).standard_normal(len(data))
+    background_counts = background * scale * intensity[outer].mean()
+
+    def standard_error(true: np.ndarray) -> np.ndarray:
+        counts = scale * true
+        return np.sqrt(counts + background_counts + (systematic_error * counts) ** 2) / scale
+
+    rng = np.random.default_rng(noise_seed)
+    if anomalous:
+        # The mean of two measurements with twice the variance has the requested error.
+        # Centric mates are equivalent, so they share a single measurement.
+        centric = data.label_centrics()["CENTRIC"].to_numpy(dtype=bool)
+        mate_sigma = standard_error(mates) * np.where(centric, 1, np.sqrt(2))
+        noise: np.ndarray = np.asarray(rng.standard_normal(mates.shape))
+        noise[1, centric] = noise[0, centric]
+        mate_observed = mates + mate_sigma * noise
+        observed = mate_observed.mean(axis=0)
+        sigma = np.where(centric, mate_sigma[0], np.sqrt((mate_sigma**2).sum(axis=0)) / 2)
+    else:
+        sigma = standard_error(intensity)
+        observed = intensity + sigma * rng.standard_normal(len(data))
 
     # Rank random numbers, so that the completeness is exact
     order = np.random.default_rng(missing_seed).permutation(len(data))
@@ -122,22 +194,27 @@ def simulate_observations(
     sigma[missing] = np.nan
 
     result = data.copy()
-    result["IMEAN"] = rs.DataSeries(observed, index=data.index, dtype="J")
-    result["SIGIMEAN"] = rs.DataSeries(sigma, index=data.index, dtype="Q")
 
-    measured = result.loc[~missing, ["IMEAN", "SIGIMEAN"]]
-    amplitudes = rs.algorithms.scale_merged_intensities(
-        measured,
-        "IMEAN",
-        "SIGIMEAN",
-        output_columns=["FW-I", "FW-SIGI", "FP", "SIGFP"],
-        # The mean intensity is estimated per bin, which needs enough reflections
-        bins=int(np.clip(len(measured) // 100, 1, 100)),
-    )
-    for column, dtype in (("FP", "F"), ("SIGFP", "Q")):
-        values = np.full(len(data), np.nan)
-        values[~missing] = amplitudes[column].to_numpy(dtype=np.float64)
-        result[column] = rs.DataSeries(values, index=data.index, dtype=dtype)
+    def add_columns(columns: dict[str, np.ndarray], dtypes: str) -> None:
+        for (name, column), dtype in zip(columns.items(), dtypes, strict=True):
+            result[name] = rs.DataSeries(column, index=data.index, dtype=dtype)
+
+    amplitude, amplitude_sigma = _french_wilson(data, observed[None], sigma[None])
+    add_columns({"IMEAN": observed, "SIGIMEAN": sigma}, "JQ")
+    add_columns({"FP": amplitude[0], "SIGFP": amplitude_sigma[0]}, "FQ")
+
+    if anomalous:
+        mate_observed[:, missing] = np.nan
+        mate_sigma[:, missing] = np.nan
+        mate_amplitude, mate_amplitude_sigma = _french_wilson(data, mate_observed, mate_sigma)
+        mate_amplitude[:, centric] = amplitude[0, centric]
+        mate_amplitude_sigma[:, centric] = amplitude_sigma[0, centric]
+        for i, sign in enumerate(SIGNS):
+            add_columns({f"I{sign}": mate_observed[i], f"SIGI{sign}": mate_sigma[i]}, "KM")
+        for i, sign in enumerate(SIGNS):
+            add_columns(
+                {f"F{sign}": mate_amplitude[i], f"SIGF{sign}": mate_amplitude_sigma[i]}, "GL"
+            )
 
     return rs.utils.add_rfree(
         result,
