@@ -7,6 +7,7 @@ __pycache__/
 coverage.xml
 htmlcov/
 site/
+.cache/
 dist/
 build/
 *.egg-info/

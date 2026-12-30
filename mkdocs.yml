@@ -20,6 +20,7 @@ nav:
   - Tutorials:
       - Crystallography Basics: tutorials/01_crystallography_basics.ipynb
       - Experimental Validation: tutorials/02_experimental_validation.ipynb
+      - Virtual Crystallography Lab: tutorials/03_virtual_crystallography_lab.ipynb
   - Security Policy: SECURITY.md
 
 markdown_extensions:
@@ -33,6 +34,8 @@ extra_javascript:
 
 plugins:
   - search
+  - mkdocs-jupyter:
+      execute: false
   - mkdocstrings:
       handlers:
         python:
