@@ -8,6 +8,11 @@
         - simulate_diffraction
         - calculate_bounding_box
 
+::: synth_xtal.observations
+    options:
+      members:
+        - simulate_observations
+
 ::: synth_xtal.cli
     options:
       members:

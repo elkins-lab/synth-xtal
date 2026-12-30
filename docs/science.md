@@ -62,9 +62,25 @@ $F_{mask}$ is the Fourier transform of a mask that is 1 in the solvent region an
 
 If the input has no unit cell, a $P\,1$ box is created around the model with a margin on each side (10 Å by default). The coordinates are shifted to fit in the box, without changing the input. Maps calculated from the output will therefore *not* overlay on the input model. They overlay on the shifted model, which `place_in_unit_cell()` returns. A larger margin gives a larger cell and more reflections.
 
-## 6. Limits of validity
+## 6. Simulated observations
 
-- **Perfect data.** Amplitudes have no noise, no measurement uncertainties and no missing reflections.
+`simulate_observations()` (`--observations`) turns calculated structure factors into data like those from an experiment. The true intensity is $I = F^2$. In units of counts $n$, its variance has three parts:
+
+$$\sigma^2 = n + b + (p \, n)^2$$
+
+- $n$ is the counting statistics of the signal (Poisson noise, approximated by a normal distribution).
+- $b$ is the counting statistics of the background, which is the same for all reflections. It is set relative to the mean signal in the outer shell (`background`, 10 by default).
+- $p$ is a systematic error proportional to the intensity (`systematic_error`, 3% by default). It limits $I/\sigma(I)$ of strong reflections to $1/p$.
+
+The number of counts per unit of intensity is chosen to give the requested mean $I/\sigma(I)$ in the outer shell, the 10% of reflections with the highest resolution (`i_over_sigma`, 2 by default). With these defaults, the signal-to-noise ratio falls with resolution in a similar way to real data, but at low resolution real data are often stronger.
+
+Weak intensities can be negative. Amplitudes are therefore not square roots, but are estimated with the method of French & Wilson (1978), as implemented in [reciprocalspaceship](https://rs-station.github.io/reciprocalspaceship/).
+
+This model is simplified. The background does not depend on resolution, the reported uncertainties are exactly right, and missing reflections are spread at random instead of in wedges. There are no outliers, ice rings, twinning or radiation damage.
+
+## 7. Limits of validity
+
+- **Perfect data.** `FC` has no noise, no measurement uncertainties and no missing reflections. See section 6 for simulated observations.
 - **No anomalous scattering.** Friedel pairs, $F(\mathbf{h})$ and $F(-\mathbf{h})$, have equal amplitudes.
 - **Kinematic scattering.** Absorption, extinction, multiple scattering and radiation damage are ignored.
 - **Spherical atoms.** Bonding electrons and lone pairs are not described, which matters only at subatomic resolution.
@@ -74,5 +90,6 @@ If the input has no unit cell, a $P\,1$ box is created around the model with a m
 
 - *International Tables for Crystallography*, Volume C, section 6.1.1.
 - Ten Eyck, L. F. (1977). Efficient structure-factor calculation for large molecules by the fast Fourier transform. *Acta Cryst.* A33, 486-492.
+- French, S. & Wilson, K. (1978). On the treatment of negative intensity observations. *Acta Cryst.* A34, 517-525.
 - Jiang, J.-S. & Brünger, A. T. (1994). Protein hydration observed by X-ray diffraction. *J. Mol. Biol.* 243, 100-115.
 - Wojdyr, M. (2022). GEMMI: A library for structural biology. *J. Open Source Softw.* 7(73), 4200.

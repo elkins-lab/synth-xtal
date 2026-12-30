@@ -3,7 +3,8 @@ import logging
 import sys
 
 from . import __version__
-from .simulator import simulate_diffraction
+from .observations import simulate_observations
+from .simulator import calculate_structure_factors, simulate_diffraction
 
 
 def main():
@@ -50,23 +51,63 @@ def main():
         help="Ignore all ANISOU records and use isotropic B-factors.",
     )
 
+    group = parser.add_argument_group(
+        "simulated observations", "Add noisy intensities and amplitudes, and R-free flags."
+    )
+    group.add_argument(
+        "--observations",
+        action="store_true",
+        help="Add columns with simulated experimental data. Needed for the options below.",
+    )
+    group.add_argument(
+        "--i-over-sigma",
+        type=float,
+        help="Mean I/sigma(I) in the outer resolution shell (default: 2.0).",
+    )
+    group.add_argument(
+        "--completeness",
+        type=float,
+        help="Fraction of the reflections that are measured (default: 1.0).",
+    )
+    group.add_argument(
+        "--free-fraction",
+        type=float,
+        help="Fraction of the reflections in the R-free test set (default: 0.05).",
+    )
+    group.add_argument(
+        "--seed",
+        type=int,
+        help="Seed for the random numbers, to get the same result every time.",
+    )
+
     args = parser.parse_args()
+
+    names = ("i_over_sigma", "completeness", "free_fraction", "seed")
+    observation_options = {n: getattr(args, n) for n in names if getattr(args, n) is not None}
+    if observation_options and not args.observations:
+        option = "--" + next(iter(observation_options)).replace("_", "-")
+        parser.error(f"{option} needs --observations")
 
     # The library only logs its progress. Show it to command-line users.
     logging.basicConfig(format="%(message)s", stream=sys.stdout)
     logging.getLogger("synth_xtal").setLevel(logging.INFO)
 
     try:
-        simulate_diffraction(
-            input_pdb=args.input,
-            output_mtz=args.output,
-            d_min=args.resolution,
-            margin=args.margin,
-            use_bulk_solvent=args.bulk_solvent,
-            k_sol=args.k_sol,
-            b_sol=args.b_sol,
-            ignore_anisou=args.ignore_anisou,
-        )
+        options = {
+            "d_min": args.resolution,
+            "margin": args.margin,
+            "use_bulk_solvent": args.bulk_solvent,
+            "k_sol": args.k_sol,
+            "b_sol": args.b_sol,
+            "ignore_anisou": args.ignore_anisou,
+        }
+        if args.observations:
+            ds = calculate_structure_factors(args.input, **options)
+            ds = simulate_observations(ds, **observation_options)
+            ds.write_mtz(args.output)
+            print(f"Simulated observations written to {args.output}")
+        else:
+            simulate_diffraction(input_pdb=args.input, output_mtz=args.output, **options)
     except Exception as e:
         print(f"Error: {e}", file=sys.stderr)
         sys.exit(1)

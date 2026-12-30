@@ -1,3 +1,4 @@
+from .observations import simulate_observations
 from .simulator import calculate_structure_factors, place_in_unit_cell, simulate_diffraction
 
 try:
@@ -10,4 +11,5 @@ __all__ = [
     "calculate_structure_factors",
     "place_in_unit_cell",
     "simulate_diffraction",
+    "simulate_observations",
 ]
