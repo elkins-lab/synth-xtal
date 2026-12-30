@@ -79,6 +79,16 @@ print(ds.head())  # Indexed by H, K, L, with amplitudes (FC) and phases in degre
 ds.write_mtz("simulated_data.mtz")
 ```
 
+Models without a unit cell, such as NMR structures, are shifted into a new one. To get a model that overlays on the calculated maps, shift it first:
+
+```python
+from synth_xtal import calculate_structure_factors, place_in_unit_cell
+
+model = place_in_unit_cell("nmr_model.pdb", margin=10.0)
+model.write_pdb("shifted_model.pdb")
+ds = calculate_structure_factors(model)
+```
+
 To go straight from file to file, use `simulate_diffraction`:
 
 ```python

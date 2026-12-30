@@ -50,6 +50,70 @@ def _reset_anisou(structure: gemmi.Structure, only_invalid: bool) -> int:
     return count
 
 
+def _load_structure(
+    structure: str | os.PathLike[str] | gemmi.Structure,
+) -> tuple[gemmi.Structure, str]:
+    """Return a structure that is safe to modify, and a description of it for messages."""
+    if isinstance(structure, gemmi.Structure):
+        st = structure.clone()
+        source = f"structure '{st.name}'" if st.name else "the structure"
+    else:
+        source = os.fspath(structure)
+        st = gemmi.read_structure(source)
+
+    if not any(model.count_atom_sites() for model in st):
+        raise ValueError(f"No atoms found in {source}")
+    return st, source
+
+
+def _add_missing_unit_cell(st: gemmi.Structure, margin: float, source: str) -> None:
+    """Shift a structure without a unit cell into a new P 1 cell, in place."""
+    # gemmi uses a 1x1x1 cell if there is none
+    if not (st.cell.a == 1.0 and st.cell.b == 1.0 and st.cell.c == 1.0):
+        return
+
+    logger.info(f"No unit cell found in {source}. Creating a default P 1 unit cell.")
+    st.spacegroup_hm = "P 1"
+
+    min_pos, max_pos = calculate_bounding_box(st)
+    dimensions = max_pos - min_pos + (2 * margin)
+
+    # Move min_pos to (margin, margin, margin), which centers the structure in the cell
+    shift = gemmi.Position(*(margin - min_pos))
+    for model in st:
+        for cra in model.all():
+            cra.atom.pos += shift
+
+    st.cell = gemmi.UnitCell(dimensions[0], dimensions[1], dimensions[2], 90.0, 90.0, 90.0)
+    logger.info(f"New unit cell: {st.cell.a:.2f}, {st.cell.b:.2f}, {st.cell.c:.2f}, 90, 90, 90")
+
+
+def place_in_unit_cell(
+    structure: str | os.PathLike[str] | gemmi.Structure, margin: float = 10.0
+) -> gemmi.Structure:
+    """
+    Return a copy of a model, shifted into a new P 1 unit cell if it has none.
+
+    calculate_structure_factors() does the same with models that have no unit cell. Use
+    this function to get the shifted model, which overlays on maps calculated from the
+    structure factors. A model that already has a unit cell is returned unchanged.
+
+    Args:
+        structure: A gemmi Structure, which is not modified, or the path to a PDB or
+            mmCIF file.
+        margin: Padding in Angstroms around the model.
+
+    Returns:
+        The model in its unit cell.
+
+    Raises:
+        ValueError: If the structure has no atoms.
+    """
+    st, source = _load_structure(structure)
+    _add_missing_unit_cell(st, margin, source)
+    return st
+
+
 def calculate_structure_factors(
     structure: str | os.PathLike[str] | gemmi.Structure,
     d_min: float = 2.0,
@@ -63,7 +127,8 @@ def calculate_structure_factors(
     Calculate structure factors from an atomic model.
 
     If the model has no unit cell, a P 1 cell is generated with the specified margin,
-    and the structure factors are those of the model shifted into that cell.
+    and the structure factors are those of the model shifted into that cell. Use
+    place_in_unit_cell() to get the shifted model.
 
     Multi-model structures are treated as an ensemble: the structure factors are those
     of the density averaged over all models.
@@ -90,15 +155,7 @@ def calculate_structure_factors(
     if not d_min > 0:
         raise ValueError(f"d_min must be positive, not {d_min}")
 
-    if isinstance(structure, gemmi.Structure):
-        st = structure.clone()
-        source = f"structure '{st.name}'" if st.name else "the structure"
-    else:
-        source = os.fspath(structure)
-        st = gemmi.read_structure(source)
-
-    if not any(model.count_atom_sites() for model in st):
-        raise ValueError(f"No atoms found in {source}")
+    st, source = _load_structure(structure)
 
     num_reset = _reset_anisou(st, only_invalid=not ignore_anisou)
     if num_reset and not ignore_anisou:
@@ -108,28 +165,7 @@ def calculate_structure_factors(
             stacklevel=2,
         )
 
-    # Check if we need to add a unit cell (gemmi defaults to 1x1x1 if missing)
-    if st.cell.a == 1.0 and st.cell.b == 1.0 and st.cell.c == 1.0:
-        logger.info(f"No unit cell found in {source}. Creating a default P 1 unit cell.")
-        st.spacegroup_hm = "P 1"
-
-        min_pos, max_pos = calculate_bounding_box(st)
-        dimensions = max_pos - min_pos + (2 * margin)
-
-        # Move the structure to the center of the new cell
-        # Calculate the shift required to move the min_pos to (margin, margin, margin)
-        shift = np.array([margin, margin, margin]) - min_pos
-
-        for model in st:
-            for chain in model:
-                for residue in chain:
-                    for atom in residue:
-                        atom.pos.x += shift[0]
-                        atom.pos.y += shift[1]
-                        atom.pos.z += shift[2]
-
-        st.cell = gemmi.UnitCell(dimensions[0], dimensions[1], dimensions[2], 90.0, 90.0, 90.0)
-        logger.info(f"New unit cell: {st.cell.a:.2f}, {st.cell.b:.2f}, {st.cell.c:.2f}, 90, 90, 90")
+    _add_missing_unit_cell(st, margin, source)
 
     sg = st.find_spacegroup()
     if sg is None:

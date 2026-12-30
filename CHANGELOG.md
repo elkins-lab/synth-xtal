@@ -9,7 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - `calculate_structure_factors()`, which returns a `reciprocalspaceship.DataSet` instead of writing a file. It accepts a `gemmi.Structure`, which is not modified, or the path to a PDB or mmCIF file.
-- `calculate_structure_factors` and `simulate_diffraction` can be imported directly from `synth_xtal`.
+- `place_in_unit_cell()`, which returns a model without a unit cell shifted into a new one. Maps calculated from the structure factors overlay on this model.
+- All of these functions, and `simulate_diffraction()`, can be imported directly from `synth_xtal`.
 
 ### Changed
 - The library reports progress through `logging` instead of printing it, so scripts and notebooks are silent by default. The README shows how to turn the messages on. The command line still shows them.
