@@ -28,6 +28,7 @@ Extracted from the [synth-pdb](https://github.com/elkins-lab/synth-pdb) ecosyste
 
 ## Features
 - **Diffraction Simulation:** Direct generation of complex structure factors from atomic coordinates using `gemmi.DensityCalculatorX`.
+- **Realistic Observations:** Adds noise with matching uncertainties, missing reflections and R-free flags.
 - **Ensemble Averaging:** Calculates structure factors from the average density of an ensemble of structural models.
 - **Pythonic Data Structures:** Outputs are formatted to `reciprocalspaceship.DataSet` objects for seamless downstream integration with standard ML/data-science tools (Pandas).
 
@@ -53,6 +54,9 @@ synth-xtal input.pdb -o simulated.mtz --resolution 1.5
 
 # Simulation with a custom padding margin for automatically generated unit cells
 synth-xtal input.pdb -o simulated.mtz --margin 15.0
+
+# Simulated experimental data, with noise and R-free flags
+synth-xtal input.pdb -o observed.mtz --bulk-solvent --observations --i-over-sigma 2 --seed 1
 ```
 
 ### CLI Arguments
@@ -63,6 +67,7 @@ synth-xtal input.pdb -o simulated.mtz --margin 15.0
 - `--margin`: Margin in Ångströms for the unit cell bounding box if the input lacks a defined unit cell (default: 10.0).
 - `--bulk-solvent`: Enable flat bulk solvent modeling. Adjust it with `--k-sol` (default: 0.35) and `--b-sol` (default: 45.0).
 - `--ignore-anisou`: Ignore all `ANISOU` records and use isotropic B-factors. By default, only invalid records are ignored.
+- `--observations`: Add noisy intensities and amplitudes, and R-free flags. Adjust them with `--i-over-sigma` (outer shell, default: 2.0), `--completeness` (default: 1.0), `--free-fraction` (default: 0.05) and `--seed`.
 
 ## Quick Start
 
@@ -77,6 +82,16 @@ ds = calculate_structure_factors("protein.cif", d_min=2.0, use_bulk_solvent=True
 
 print(ds.head())  # Indexed by H, K, L, with amplitudes (FC) and phases in degrees (PHIC)
 ds.write_mtz("simulated_data.mtz")
+```
+
+To get data like those from an experiment, add noise, missing reflections and R-free flags:
+
+```python
+from synth_xtal import calculate_structure_factors, simulate_observations
+
+ds = calculate_structure_factors("protein.cif", d_min=2.0, use_bulk_solvent=True)
+ds = simulate_observations(ds, i_over_sigma=2.0, completeness=0.95, seed=1)
+ds.write_mtz("observed_data.mtz")  # Adds IMEAN, SIGIMEAN, FP, SIGFP and FreeR_flag
 ```
 
 Models without a unit cell, such as NMR structures, are shifted into a new one. To get a model that overlays on the calculated maps, shift it first:
