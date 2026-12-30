@@ -23,6 +23,7 @@ nav:
       - Virtual Crystallography Lab: tutorials/03_virtual_crystallography_lab.ipynb
       - Simulated Experimental Data: tutorials/04_simulated_experimental_data.ipynb
       - SAD Phasing: tutorials/05_sad_phasing.ipynb
+      - Solution and Crystal: tutorials/06_solution_and_crystal.ipynb
   - Security Policy: SECURITY.md
 
 markdown_extensions:
