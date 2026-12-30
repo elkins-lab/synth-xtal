@@ -43,6 +43,17 @@ jobs:
 
         - os: windows-latest
           python-version: '3.14'
+
+        # macOS runners are scarce, so test only the oldest and newest Python there
+        - os: macos-latest
+          python-version: "3.11"
+        - os: macos-latest
+          python-version: "3.12"
+        - os: macos-latest
+          python-version: "3.13"
+        - os: macos-latest
+          python-version: "3.14"
+          numpy-version: "2.2.6"
     steps:
     - uses: actions/checkout@v4
 
