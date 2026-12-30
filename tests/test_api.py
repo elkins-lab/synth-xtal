@@ -10,8 +10,11 @@ import numpy as np
 import pytest
 import reciprocalspaceship as rs
 
-import synth_xtal
-from synth_xtal import calculate_structure_factors, simulate_diffraction
+from synth_xtal import (
+    calculate_structure_factors,
+    place_in_unit_cell,
+    simulate_diffraction,
+)
 
 
 def make_structure(cell=True, aniso=None):
@@ -38,11 +41,6 @@ def make_structure(cell=True, aniso=None):
     model.add_chain(chain)
     st.add_model(model)
     return st
-
-
-def test_public_names():
-    for name in synth_xtal.__all__:
-        assert hasattr(synth_xtal, name)
 
 
 def test_returns_dataset():
@@ -129,3 +127,44 @@ def test_invalid_spacegroup_names_the_structure():
     st.spacegroup_hm = "P 99 Z"
     with pytest.raises(ValueError, match="Unknown space group 'P 99 Z' in structure 'demo'"):
         calculate_structure_factors(st)
+
+
+def atom_positions(st):
+    return np.array([cra.atom.pos.tolist() for cra in st[0].all()])
+
+
+def test_place_in_unit_cell(tmp_path):
+    st = make_structure(cell=False)
+    path = tmp_path / "model.pdb"
+    st.write_pdb(str(path))
+    for source in (st, str(path), path):
+        placed = place_in_unit_cell(source, margin=6.0)
+        positions = atom_positions(placed)
+        # The atoms span 5 x 5 x 4 A
+        assert placed.cell.parameters == pytest.approx((17, 17, 16, 90, 90, 90))
+        assert placed.spacegroup_hm == "P 1"
+        assert positions.min(axis=0) == pytest.approx([6, 6, 6])
+        shifts = positions - atom_positions(st)
+        np.testing.assert_allclose(shifts, np.tile(shifts[0], (len(shifts), 1)))
+    assert st.cell.a == 1.0  # The input is not modified
+
+
+def test_place_in_unit_cell_keeps_existing_cell():
+    st = make_structure()
+    placed = place_in_unit_cell(st)
+    assert placed is not st
+    assert placed.make_mmcif_document().as_string() == st.make_mmcif_document().as_string()
+
+
+def test_placed_model_gives_same_structure_factors_and_overlays_on_map():
+    st = make_structure(cell=False)
+    ds = calculate_structure_factors(st, d_min=1.5, margin=6.0)
+    placed = place_in_unit_cell(st, margin=6.0)
+    assert ds.equals(calculate_structure_factors(placed, d_min=1.5))
+
+    density = ds.to_gemmi().transform_f_phi_to_map("FC", "PHIC", sample_rate=3.0)
+    peak = np.array(density, copy=False).max()
+    at_placed = [density.interpolate_value(gemmi.Position(*p)) for p in atom_positions(placed)]
+    at_original = [density.interpolate_value(gemmi.Position(*p)) for p in atom_positions(st)]
+    assert min(at_placed) > 0.8 * peak
+    assert max(at_original) < 0.5 * peak

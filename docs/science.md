@@ -60,7 +60,7 @@ $F_{mask}$ is the Fourier transform of a mask that is 1 in the solvent region an
 
 ## 5. Models without a unit cell
 
-If the input has no unit cell, a $P\,1$ box is created around the model with a margin on each side (10 Å by default). The coordinates are shifted to fit in the box, without changing the input. Maps calculated from the output will therefore *not* overlay on the input model. A larger margin gives a larger cell and more reflections.
+If the input has no unit cell, a $P\,1$ box is created around the model with a margin on each side (10 Å by default). The coordinates are shifted to fit in the box, without changing the input. Maps calculated from the output will therefore *not* overlay on the input model. They overlay on the shifted model, which `place_in_unit_cell()` returns. A larger margin gives a larger cell and more reflections.
 
 ## 6. Limits of validity
 
