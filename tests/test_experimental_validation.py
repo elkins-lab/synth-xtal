@@ -66,6 +66,12 @@ def test_experimental_validation():
         print(f"4LZT: n={mask.sum()} CC={corr:.3f} R={r_factor:.3f}")
         assert r_factor < 0.15, f"R-factor against experimental data is too high: {r_factor:.3f}"
 
+        # Bulk solvent matters most at low resolution. Without it, this R-factor is 0.26.
+        low = mask & (merged.compute_dHKL()["dHKL"].to_numpy(dtype=np.float64) > 5)
+        scale = np.sum(f_calc[low] * f_obs[low]) / np.sum(f_calc[low] ** 2)
+        r_low = np.sum(np.abs(f_obs[low] - scale * f_calc[low])) / np.sum(f_obs[low])
+        assert r_low < 0.20, f"R-factor for d > 5 A is too high: {r_low:.3f}"
+
         # Also check correlation with deposited FC (should be even higher, ~0.99)
         if "FC" in merged.columns:
             fc_deposited = merged["FC"].to_numpy(dtype=np.float64)

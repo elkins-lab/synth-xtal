@@ -56,7 +56,7 @@ Protein crystals typically contain about 50% disordered solvent, which mainly af
 
 $$F_{total} = F_{protein} + k_{sol} \, e^{-B_{sol} s^2} \, F_{mask}$$
 
-$F_{mask}$ is the Fourier transform of a mask that is 1 in the solvent region and 0 elsewhere. The defaults, $k_{sol} = 0.35$ e/Å³ and $B_{sol} = 45$ Å², are typical values for protein crystals. They are not fitted to data.
+$F_{mask}$ is the Fourier transform of a mask that is 1 in the solvent region and 0 elsewhere. The solvent region is found with the atomic radii used by the refinement program Refmac, as provided by gemmi. The defaults, $k_{sol} = 0.35$ e/Å³ and $B_{sol} = 45$ Å², are typical values for protein crystals. They are not fitted to data.
 
 ## 5. Models without a unit cell
 

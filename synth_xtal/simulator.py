@@ -155,8 +155,9 @@ def simulate_diffraction(
     values_p = np.array(asu_data.value_array, copy=False)
 
     if use_bulk_solvent:
-        # Calculate bulk solvent mask
-        masker = gemmi.SolventMasker(gemmi.AtomicRadiiSet.VanDerWaals, 0.0)
+        # Calculate bulk solvent mask. The Refmac radii agree better with experimental data
+        # at low resolution than plain van der Waals radii (see docs/validation.md).
+        masker = gemmi.SolventMasker(gemmi.AtomicRadiiSet.Refmac)
         mask_grid = gemmi.FloatGrid(dc.grid.nu, dc.grid.nv, dc.grid.nw)
         mask_grid.set_unit_cell(dc.grid.unit_cell)
         mask_grid.spacegroup = dc.grid.spacegroup
