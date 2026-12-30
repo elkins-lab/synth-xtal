@@ -21,6 +21,7 @@ nav:
       - Crystallography Basics: tutorials/01_crystallography_basics.ipynb
       - Experimental Validation: tutorials/02_experimental_validation.ipynb
       - Virtual Crystallography Lab: tutorials/03_virtual_crystallography_lab.ipynb
+      - Simulated Experimental Data: tutorials/04_simulated_experimental_data.ipynb
   - Security Policy: SECURITY.md
 
 markdown_extensions:

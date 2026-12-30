@@ -133,6 +133,7 @@ Try out `synth-xtal` interactively in Google Colab:
 - **01. Crystallography Basics:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/elkins-lab/synth-xtal/blob/main/examples/interactive_tutorials/01_crystallography_basics.ipynb)
 - **02. Experimental Validation (4LZT):** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/elkins-lab/synth-xtal/blob/main/examples/interactive_tutorials/02_experimental_validation.ipynb)
 - **03. Virtual Crystallography Lab:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/elkins-lab/synth-xtal/blob/main/examples/interactive_tutorials/03_virtual_crystallography_lab.ipynb)
+- **04. Simulated Experimental Data:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/elkins-lab/synth-xtal/blob/main/examples/interactive_tutorials/04_simulated_experimental_data.ipynb)
 
 ## Citation
 If you use `synth-xtal` in your work, please cite it with the DOI [10.5281/zenodo.21133937](https://doi.org/10.5281/zenodo.21133937), which always leads to the latest version. Each release also has its own DOI on Zenodo.
