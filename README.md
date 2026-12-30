@@ -155,6 +155,7 @@ Try out `synth-xtal` interactively in Google Colab:
 - **03. Virtual Crystallography Lab:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/elkins-lab/synth-xtal/blob/main/examples/interactive_tutorials/03_virtual_crystallography_lab.ipynb)
 - **04. Simulated Experimental Data:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/elkins-lab/synth-xtal/blob/main/examples/interactive_tutorials/04_simulated_experimental_data.ipynb)
 - **05. Solving a Structure with SAD Phasing:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/elkins-lab/synth-xtal/blob/main/examples/interactive_tutorials/05_sad_phasing.ipynb)
+- **06. The Same Protein in Solution and in a Crystal:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/elkins-lab/synth-xtal/blob/main/examples/interactive_tutorials/06_solution_and_crystal.ipynb) with [synth-saxs](https://github.com/elkins-lab/synth-saxs)
 
 ## Citation
 If you use `synth-xtal` in your work, please cite it with the DOI [10.5281/zenodo.21133937](https://doi.org/10.5281/zenodo.21133937), which always leads to the latest version. Each release also has its own DOI on Zenodo.
