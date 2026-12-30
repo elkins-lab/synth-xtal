@@ -21,10 +21,13 @@ pip install synth-xtal
 
 ### Basic Usage
 ```python
-from synth_xtal.simulator import simulate_diffraction
+from synth_xtal import calculate_structure_factors
 
-# Calculate MTZ from PDB
-simulate_diffraction("input.pdb", "output.mtz", d_min=2.0)
+# Accepts a PDB or mmCIF file, or a gemmi.Structure
+ds = calculate_structure_factors("protein.cif", d_min=2.0, use_bulk_solvent=True)
+
+print(ds.head())  # Indexed by H, K, L, with amplitudes (FC) and phases in degrees (PHIC)
+ds.write_mtz("simulated_data.mtz")
 ```
 
 ## 📚 Documentation Sections

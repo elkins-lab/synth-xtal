@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - Unreleased
+
+### Added
+- `calculate_structure_factors()`, which returns a `reciprocalspaceship.DataSet` instead of writing a file. It accepts a `gemmi.Structure`, which is not modified, or the path to a PDB or mmCIF file.
+- `calculate_structure_factors` and `simulate_diffraction` can be imported directly from `synth_xtal`.
+
+### Changed
+- The library reports progress through `logging` instead of printing it, so scripts and notebooks are silent by default. The README shows how to turn the messages on. The command line still shows them.
+- A resolution limit that is not positive, or a structure without atoms, now gives a clear error.
+
 ## [0.2.4] - 2026-12-30
 
 ### Added
@@ -23,7 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.2.3] - 2026-12-30
 
-**If you simulated multi-model files with version 0.2.0, 0.2.1 or 0.2.2, please recalculate them.** The structure factors were wrong (see below).
+**If you simulated multi-model files with any version before 0.2.3, please recalculate them.** The structure factors were wrong (see below).
 
 ### Fixed
 - Multi-model ensembles are now averaged correctly. Previously only the last model contributed to the atomic density, and its density was divided by the number of models.

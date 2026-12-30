@@ -1,7 +1,17 @@
+from __future__ import annotations
+
+import logging
+import os
 import warnings
+from typing import TYPE_CHECKING
 
 import gemmi
 import numpy as np
+
+if TYPE_CHECKING:
+    import reciprocalspaceship as rs
+
+logger = logging.getLogger(__name__)
 
 
 def calculate_bounding_box(structure: gemmi.Structure) -> tuple:
@@ -40,27 +50,27 @@ def _reset_anisou(structure: gemmi.Structure, only_invalid: bool) -> int:
     return count
 
 
-def simulate_diffraction(
-    input_pdb: str,
-    output_mtz: str,
+def calculate_structure_factors(
+    structure: str | os.PathLike[str] | gemmi.Structure,
     d_min: float = 2.0,
     margin: float = 10.0,
     use_bulk_solvent: bool = False,
     k_sol: float = 0.35,
     b_sol: float = 45.0,
     ignore_anisou: bool = False,
-) -> None:
+) -> rs.DataSet:
     """
-    Simulate an MTZ file containing structure factors from a PDB model.
-    If the PDB lacks a CRYST1 record (unit cell), a P 1 unit cell is
-    automatically generated with the specified margin.
+    Calculate structure factors from an atomic model.
 
-    Multi-model files are treated as an ensemble: the structure factors are those
+    If the model has no unit cell, a P 1 cell is generated with the specified margin,
+    and the structure factors are those of the model shifted into that cell.
+
+    Multi-model structures are treated as an ensemble: the structure factors are those
     of the density averaged over all models.
 
     Args:
-        input_pdb: Path to the input PDB or mmCIF file.
-        output_mtz: Path of the MTZ file to write (columns FC and PHIC).
+        structure: A gemmi Structure, which is not modified, or the path to a PDB or
+            mmCIF file.
         d_min: High resolution limit in Angstroms.
         margin: Padding in Angstroms around the model when a unit cell is generated.
         use_bulk_solvent: Add a flat bulk solvent contribution.
@@ -68,8 +78,27 @@ def simulate_diffraction(
         b_sol: Bulk solvent B-factor.
         ignore_anisou: Use isotropic B-factors for every atom. By default, only
             tensors that are not positive definite are replaced, with a warning.
+
+    Returns:
+        A DataSet indexed by H, K and L, with amplitudes in the column FC and phases in
+        degrees in the column PHIC. It also holds the unit cell and space group.
+
+    Raises:
+        ValueError: If d_min is not positive, or if the structure has no atoms or no
+            valid space group.
     """
-    st = gemmi.read_structure(input_pdb)
+    if not d_min > 0:
+        raise ValueError(f"d_min must be positive, not {d_min}")
+
+    if isinstance(structure, gemmi.Structure):
+        st = structure.clone()
+        source = f"structure '{st.name}'" if st.name else "the structure"
+    else:
+        source = os.fspath(structure)
+        st = gemmi.read_structure(source)
+
+    if not any(model.count_atom_sites() for model in st):
+        raise ValueError(f"No atoms found in {source}")
 
     num_reset = _reset_anisou(st, only_invalid=not ignore_anisou)
     if num_reset and not ignore_anisou:
@@ -81,7 +110,7 @@ def simulate_diffraction(
 
     # Check if we need to add a unit cell (gemmi defaults to 1x1x1 if missing)
     if st.cell.a == 1.0 and st.cell.b == 1.0 and st.cell.c == 1.0:
-        print(f"No unit cell found in {input_pdb}. Creating a default P 1 unit cell.")
+        logger.info(f"No unit cell found in {source}. Creating a default P 1 unit cell.")
         st.spacegroup_hm = "P 1"
 
         min_pos, max_pos = calculate_bounding_box(st)
@@ -100,15 +129,15 @@ def simulate_diffraction(
                         atom.pos.z += shift[2]
 
         st.cell = gemmi.UnitCell(dimensions[0], dimensions[1], dimensions[2], 90.0, 90.0, 90.0)
-        print(f"New unit cell: {st.cell.a:.2f}, {st.cell.b:.2f}, {st.cell.c:.2f}, 90, 90, 90")
+        logger.info(f"New unit cell: {st.cell.a:.2f}, {st.cell.b:.2f}, {st.cell.c:.2f}, 90, 90, 90")
 
     sg = st.find_spacegroup()
     if sg is None:
         name = st.spacegroup_hm.strip()
         problem = f"Unknown space group '{name}'" if name else "No space group"
         raise ValueError(
-            f"{problem} in {input_pdb}. The file defines a unit cell, so it also needs a valid "
-            "space group, such as 'P 1' or 'P 21 21 21' (CRYST1 record in PDB files, "
+            f"{problem} in {source}. A unit cell is defined, so a valid space group is needed "
+            "too, such as 'P 1' or 'P 21 21 21' (CRYST1 record in PDB files, "
             "_symmetry.space_group_name_H-M in mmCIF files)."
         )
 
@@ -179,8 +208,8 @@ def simulate_diffraction(
     else:
         values_m = np.zeros_like(values_p)
 
-    print(f"Spacegroup: {sg.hm}, Cell: {st.cell.a}, {st.cell.b}, {st.cell.c}")
-    print(f"Generated {len(hkl)} reflections")
+    logger.info(f"Spacegroup: {sg.hm}, Cell: {st.cell.a}, {st.cell.b}, {st.cell.c}")
+    logger.info(f"Generated {len(hkl)} reflections")
 
     if use_bulk_solvent:
         # Compute dHKL using a temporary DataSet
@@ -213,6 +242,44 @@ def simulate_diffraction(
     # Set the dataset as the index (H, K, L)
     ds.set_index(["H", "K", "L"], inplace=True)
 
-    # Write to MTZ
+    return ds
+
+
+def simulate_diffraction(
+    input_pdb: str,
+    output_mtz: str,
+    d_min: float = 2.0,
+    margin: float = 10.0,
+    use_bulk_solvent: bool = False,
+    k_sol: float = 0.35,
+    b_sol: float = 45.0,
+    ignore_anisou: bool = False,
+) -> None:
+    """
+    Simulate an MTZ file containing structure factors from a PDB model.
+
+    This writes the result of calculate_structure_factors() to a file. See there for
+    details of the calculation.
+
+    Args:
+        input_pdb: Path to the input PDB or mmCIF file.
+        output_mtz: Path of the MTZ file to write (columns FC and PHIC).
+        d_min: High resolution limit in Angstroms.
+        margin: Padding in Angstroms around the model when a unit cell is generated.
+        use_bulk_solvent: Add a flat bulk solvent contribution.
+        k_sol: Bulk solvent scale factor.
+        b_sol: Bulk solvent B-factor.
+        ignore_anisou: Use isotropic B-factors for every atom. By default, only
+            tensors that are not positive definite are replaced, with a warning.
+    """
+    ds = calculate_structure_factors(
+        input_pdb,
+        d_min=d_min,
+        margin=margin,
+        use_bulk_solvent=use_bulk_solvent,
+        k_sol=k_sol,
+        b_sol=b_sol,
+        ignore_anisou=ignore_anisou,
+    )
     ds.write_mtz(output_mtz)
-    print(f"Simulation successful. MTZ written to {output_mtz}")
+    logger.info(f"Simulation successful. MTZ written to {output_mtz}")

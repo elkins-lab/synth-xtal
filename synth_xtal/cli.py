@@ -1,4 +1,5 @@
 import argparse
+import logging
 import sys
 
 from . import __version__
@@ -50,6 +51,10 @@ def main():
     )
 
     args = parser.parse_args()
+
+    # The library only logs its progress. Show it to command-line users.
+    logging.basicConfig(format="%(message)s", stream=sys.stdout)
+    logging.getLogger("synth_xtal").setLevel(logging.INFO)
 
     try:
         simulate_diffraction(
