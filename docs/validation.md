@@ -1,40 +1,51 @@
 # Scientific Validation Report
 
-This document details the validation of the **synth-xtal** simulation engine against peer-reviewed experimental data.
+**synth-xtal** is validated in two ways: against an exact calculation, which tests the numerics, and against measured diffraction data, which tests the physical model. Both are part of the test suite.
 
-## Methodology
+!!! warning "Correction"
+    Before version 0.2.3, this page reported correlations with small-angle scattering (SASBDB) data. Those results did not come from synth-xtal and have been removed.
 
-To verify the accuracy of the Debye-based scattering simulation and the solvent subtraction model, we compare synthetic profiles generated from crystal structures (PDB) against experimental data from the **Small Angle Scattering Biological Data Bank (SASBDB)**.
+## 1. Comparison with direct summation
 
-### Assessment Criteria
-*   **Correlation Coefficient ($\rho$):** Calculated on the log-intensity scale (standard for Crystallography) in the primary scattering range ($q < 0.3 \text{ \AA}^{-1}$).
-*   **Primary Range:** $q < 0.3 \text{ \AA}^{-1}$ captures the Guinier regime ($R_g$) and the first few form factor features, which are most sensitive to the overall protein fold.
+The FFT calculation is compared with a direct sum over atoms, which has no grid and no sampling error. The error is measured on complex structure factors, so it covers both amplitudes and phases:
 
-## Validation Results
+$$\frac{\sum |F - F_{direct}|}{\sum |F_{direct}|}$$
 
-### 1. Ubiquitin (Monomer)
-*   **PDB Model:** [1UBQ](https://www.rcsb.org/structure/1UBQ)
-*   **Experimental Data:** [SASBDB SASDAQ2](https://www.sasbdb.org/data/entry/SASDAQ2/)
-*   **Correlation Coefficient:** **0.9913**
+The tests in `tests/test_numerical_accuracy.py` require an error below 0.1% to 2.0 Å resolution for:
 
-### 2. Lysozyme
-*   **PDB Model:** [1AKI](https://www.rcsb.org/structure/1AKI)
-*   **Experimental Data:** [SASBDB SASDAB2](https://www.sasbdb.org/data/entry/SASDAB2/)
-*   **Correlation Coefficient:** **0.9787**
+- isotropic B-factors from 2 to 80 Å²
+- anisotropic displacement parameters
+- ensembles of 2 and 3 models, compared with the mean of the individual models
+- space groups $P\,1$ and $P\,2_1 2_1 2_1$
 
-## Interpretation
+## 2. Comparison with experimental data
 
-The high correlation ($> 0.97$) across different protein folds demonstrates that:
-1.  **Atomic form factors** (Waasmaier & Kirfel, 1995) are correctly implemented.
-2.  **Solvent subtraction** (Pavlov & Svergun, 1997) accurately models the contrast effect of the displaced water volume.
-3.  **Hydration shell** modeling (standard excess density of $0.03 \text{ e/}\text{\AA}^3$) provides a physically grounded improvement to the fit.
+- **Structure:** triclinic hen egg-white lysozyme, [4LZT](https://www.rcsb.org/structure/4LZT), determined at 0.95 Å resolution (Walsh *et al.*, 1998).
+- **Data:** the deposited intensities, converted to amplitudes with $F_{obs} = \sqrt{I}$. Reflections with $I \le 0$ are left out.
+- **Simulation:** to 1.5 Å resolution from the deposited model, with default parameters.
+- **Scaling:** one overall scale factor $k$. Nothing else is fitted.
 
-The slight deviations from 1.0 correlation are expected due to:
-*   Experimental noise in the SASBDB datasets.
-*   The use of static crystal structures to model proteins that exhibit side-chain and backbone flexibility in solution.
-*   Possible differences in buffer conditions and ionic strength between experiment and simulation.
+The table gives the Pearson correlation (CC) between $F_{calc}$ and $F_{obs}$, and the R-factor $R = \sum |F_{obs} - k F_{calc}| / \sum F_{obs}$. The scale is determined separately for each resolution range.
+
+| Bulk solvent | Displacement | CC, all | R, all | CC, d > 5 Å | R, d > 5 Å |
+|---|---|---|---|---|---|
+| No | Isotropic only | 0.936 | 0.184 | 0.752 | 0.258 |
+| No | Anisotropic (default) | 0.950 | 0.143 | 0.752 | 0.259 |
+| Yes | Isotropic only | 0.943 | 0.178 | 0.834 | 0.217 |
+| Yes | Anisotropic (default) | **0.957** | **0.137** | **0.838** | **0.216** |
+
+There are 15,122 reflections in total and 352 with d > 5 Å.
+
+### Interpretation
+
+- Anisotropic displacement parameters improve the overall agreement.
+- The bulk solvent model improves the agreement at low resolution, as expected.
+
+### Limitations
+
+- This is a single structure, and the model was refined against the same data. The comparison shows that the calculation is realistic, not that it can predict unseen data.
+- Refinement programs reach lower R-factors because they also fit the solvent parameters and an anisotropic scale.
 
 ## References
-- Waasmaier, D. & Kirfel, A. (1995). Acta Cryst. A51, 416-431.
-- Pavlov, M.Y. & Svergun, D.I. (1997). J. Appl. Cryst. 30, 712-717.
-- Svergun, D., et al. (1995). J. Appl. Cryst. 28, 768-773.
+
+- Walsh, M. A., Schneider, T. R., Sieker, L. C., Dauter, Z., Lamzin, V. S. & Wilson, K. S. (1998). Refinement of triclinic hen egg-white lysozyme at atomic resolution. *Acta Cryst.* D54, 522-546. [doi:10.1107/S0907444997013656](https://doi.org/10.1107/S0907444997013656)

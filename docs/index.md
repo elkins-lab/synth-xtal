@@ -1,8 +1,8 @@
 # synth-xtal
 
-**synth-xtal** is a lightweight Python library for simulating X-ray Crystallography profiles and structure factors from protein coordinates.
+**synth-xtal** is a lightweight Python library for simulating X-ray crystallography structure factors from atomic models.
 
-Extracted from the [synth-pdb](https://github.com/elkins/synth-pdb) ecosystem, it provides a physically grounded, education-focused engine for reciprocal space simulation.
+Extracted from the [synth-pdb](https://github.com/elkins-lab/synth-pdb) ecosystem, it provides a physically grounded, education-focused engine for reciprocal space simulation.
 
 ---
 

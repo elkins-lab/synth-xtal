@@ -1,3 +1,5 @@
+import warnings
+
 import gemmi
 import numpy as np
 
@@ -19,6 +21,25 @@ def calculate_bounding_box(structure: gemmi.Structure) -> tuple:
     return min_pos, max_pos
 
 
+def _reset_anisou(structure: gemmi.Structure, only_invalid: bool) -> int:
+    """Make atoms isotropic by zeroing their ANISOU tensors; return how many were reset.
+
+    With only_invalid, tensors that are positive definite are kept. The others have no
+    physical meaning and would turn the whole density map into NaNs.
+    """
+    count = 0
+    for model in structure:
+        for cra in model.all():
+            aniso = cra.atom.aniso
+            if not aniso.nonzero():
+                continue
+            if only_invalid and min(aniso.calculate_eigenvalues()) > 0:
+                continue
+            cra.atom.aniso = gemmi.SMat33f(0, 0, 0, 0, 0, 0)
+            count += 1
+    return count
+
+
 def simulate_diffraction(
     input_pdb: str,
     output_mtz: str,
@@ -27,26 +48,36 @@ def simulate_diffraction(
     use_bulk_solvent: bool = False,
     k_sol: float = 0.35,
     b_sol: float = 45.0,
-    ignore_anisou: bool = True,
+    ignore_anisou: bool = False,
 ) -> None:
     """
     Simulate an MTZ file containing structure factors from a PDB model.
     If the PDB lacks a CRYST1 record (unit cell), a P 1 unit cell is
     automatically generated with the specified margin.
+
+    Multi-model files are treated as an ensemble: the structure factors are those
+    of the density averaged over all models.
+
+    Args:
+        input_pdb: Path to the input PDB or mmCIF file.
+        output_mtz: Path of the MTZ file to write (columns FC and PHIC).
+        d_min: High resolution limit in Angstroms.
+        margin: Padding in Angstroms around the model when a unit cell is generated.
+        use_bulk_solvent: Add a flat bulk solvent contribution.
+        k_sol: Bulk solvent scale factor.
+        b_sol: Bulk solvent B-factor.
+        ignore_anisou: Use isotropic B-factors for every atom. By default, only
+            tensors that are not positive definite are replaced, with a warning.
     """
     st = gemmi.read_structure(input_pdb)
 
-    if ignore_anisou:
-        for model in st:
-            for chain in model:
-                for residue in chain:
-                    for atom in residue:
-                        atom.aniso.u11 = 0
-                        atom.aniso.u22 = 0
-                        atom.aniso.u33 = 0
-                        atom.aniso.u12 = 0
-                        atom.aniso.u13 = 0
-                        atom.aniso.u23 = 0
+    num_reset = _reset_anisou(st, only_invalid=not ignore_anisou)
+    if num_reset and not ignore_anisou:
+        warnings.warn(
+            f"{num_reset} atom(s) have ANISOU tensors that are not positive definite; "
+            "using their isotropic B-factors instead.",
+            stacklevel=2,
+        )
 
     # Check if we need to add a unit cell (gemmi defaults to 1x1x1 if missing)
     if st.cell.a == 1.0 and st.cell.b == 1.0 and st.cell.c == 1.0:
@@ -79,11 +110,21 @@ def simulate_diffraction(
     # Apply cell and spacegroup to density calculator
     dc.set_grid_cell_and_spacegroup(st)
 
-    # Calculate density for all models in the ensemble
-    # This correctly superimposes densities, equivalent to alternative conformations
-    # To maintain scaling, we scale the entire grid by 1 / N_models if there are multiple models
+    # Sharp atoms (low B-factors) are poorly sampled by the grid. Blur them while they are
+    # in real space; prepare_asu_data() removes the blur again in reciprocal space.
+    # The most demanding model determines the blur for the whole ensemble.
+    blur = 0.0
     for model in st:
-        dc.put_model_density_on_grid(model)
+        dc.set_refmac_compatible_blur(model)
+        blur = max(blur, dc.blur)
+    dc.blur = blur
+
+    # Sum the density of all models. put_model_density_on_grid() can't be used here,
+    # because it clears the grid on every call.
+    dc.initialize_grid()
+    for model in st:
+        dc.add_model_density_to_grid(model)
+    dc.grid.symmetrize_sum()
 
     num_models = len(st)
     if num_models > 1:
@@ -95,7 +136,7 @@ def simulate_diffraction(
     f_phi = gemmi.transform_map_to_f_phi(dc.grid)
 
     # Get the asymmetric unit data
-    asu_data = f_phi.prepare_asu_data(d_min)
+    asu_data = f_phi.prepare_asu_data(d_min, unblur=dc.blur)
 
     import reciprocalspaceship as rs
 

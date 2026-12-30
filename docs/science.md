@@ -1,62 +1,78 @@
 # Scientific Background
 
-**synth-xtal** is built on a robust set of fundamental biophysical equations for simulating Small-Angle X-ray Scattering (Crystallography) from atomic coordinates. This document outlines the physical models and their limits of validity.
+**synth-xtal** calculates the structure factors that a crystal of a given atomic model would produce. This page describes the model behind the numbers and where it stops being valid.
 
-## 1. The Debye Formula
-The total scattering intensity $I(q)$ of a molecule in a vacuum is computed by summing the interference between all pairs of atoms $i$ and $j$:
+## 1. Structure factors
 
-$$I_{vac}(q) = \sum_i \sum_j f_i(q) f_j(q) \frac{\sin(q r_{ij})}{q r_{ij}}$$
+A crystal diffracts X-rays only in discrete directions, labelled by the Miller indices $\mathbf{h} = (h, k, l)$. Each reflection has a complex structure factor, which is a sum over all atoms $j$ in the unit cell:
 
-Where:
-- $q$ is the momentum transfer magnitude ($q = \frac{4\pi \sin(\theta)}{\lambda}$).
-- $r_{ij}$ is the Euclidean distance between atom $i$ and atom $j$.
-- $f_i(q)$ is the atomic scattering factor for atom $i$.
-
-### Atomic Form Factors (Cromer-Mann)
-To accurately represent how individual atoms scatter X-rays, we use the Cromer-Mann parameterization, which models the atomic scattering factor as a sum of Gaussians:
-
-$$f_i(q) = c_i + \sum_{k=1}^4 a_{i,k} \exp\left(-b_{i,k} \left(\frac{q}{4\pi}\right)^2\right)$$
-
-The constants $a$, $b$, and $c$ are element-specific and derived from quantum mechanical calculations of electron density.
-
----
-
-## 2. Solvent Displacement
-In solution, scattering is driven by the **contrast** between the protein and the bulk solvent. A protein displaces a volume of water, creating a "hole" in the solvent that also scatters X-rays.
-
-We use the established **Pavlov & Svergun (1997)** model for solvent subtraction. The effective scattering factor of an atom in solution becomes:
-
-$$f_{eff}(q) = f_{vac}(q) - \rho_{sol} V_i \exp\left(-\frac{q^2 V_i^{2/3}}{10}\right)$$
+$$F(\mathbf{h}) = \sum_j o_j \, f_j(s) \, T_j(\mathbf{h}) \, e^{2\pi i \, \mathbf{h} \cdot \mathbf{x}_j}$$
 
 Where:
-- $\rho_{sol}$ is the electron density of the bulk solvent (e.g., $334 e nm^{-3}$ for water).
-- $V_i$ is the excluded volume of atom $i$.
 
-This approach computationally subtracts the "dummy atom" solvent displacement without requiring an explicit simulation box of water molecules, significantly speeding up calculation.
+- $\mathbf{x}_j$ is the position of the atom in fractional coordinates, and $o_j$ its occupancy.
+- $f_j$ is the atomic scattering factor, which depends on $s = \sin\theta / \lambda = 1/(2d)$.
+- $T_j$ describes the smearing of the atom by thermal motion and disorder.
 
----
+The output file contains the amplitude $|F|$ (column `FC`) and the phase in degrees (column `PHIC`). An experiment measures intensities, which are proportional to $|F|^2$. The phases are lost, which is the *phase problem* of crystallography.
 
-## 3. Analytical Tools: Guinier and Kratky Plots
+### Atomic scattering factors
 
-`synth-xtal` provides built-in visualization tools to analyze the overall shape and flexibility of the simulated structure.
+Scattering factors are approximated by a sum of Gaussians and a constant:
 
-### The Guinier Approximation
-At very low angles ($q \cdot R_g < 1.3$), the scattering curve can be approximated by a Gaussian:
+$$f(s) = c + \sum_{k=1}^{4} a_k \, e^{-b_k s^2}$$
 
-$$I(q) \approx I(0) \exp\left(-\frac{q^2 R_g^2}{3}\right)$$
+The coefficients are the X-ray form factors from the *International Tables for Crystallography*, as provided by [gemmi](https://gemmi.readthedocs.io/).
 
-By plotting $\ln(I(q))$ against $q^2$ (a **Guinier Plot**), the $y$-intercept gives the forward scattering $I(0)$ (proportional to molecular weight), and the slope gives the Radius of Gyration ($R_g$), a measure of the protein's overall size.
+### Atomic displacement
 
-### The Kratky Plot
-A **Kratky Plot** displays $q^2 \cdot I(q)$ versus $q$.
-- **Folded proteins** exhibit a distinct bell-shaped peak, as the intensity falls off rapidly according to Porod's Law ($I(q) \propto q^{-4}$).
-- **Unfolded or highly flexible proteins** lack a well-defined boundary, causing the curve to plateau or rise at higher $q$ values.
+For an isotropic B-factor:
 
----
+$$T(s) = e^{-B s^2}$$
 
-## 4. Limits of Validity
-While `synth-xtal` provides a highly accurate O(N²) calculation, users should be aware of the underlying physical assumptions:
+If the model contains anisotropic displacement parameters (`ANISOU` records), they are used instead. A displacement tensor must be positive definite to be physically meaningful. Tensors that are not are replaced by the isotropic B-factor of the same atom, and a warning is given. Use `ignore_anisou=True` (`--ignore-anisou`) to treat all atoms as isotropic.
 
-1. **High $q$ Deviations ($q > 0.5 \AA^{-1}$):** The Pavlov & Svergun implicit solvent model assumes a uniform bulk hydration shell. At wide angles (high $q$), the scattering becomes sensitive to the *explicit* structured water molecules bound to the protein surface. For atomic-resolution wide-angle scattering (WAXS), explicit molecular dynamics simulations of the hydration shell are required.
-2. **Missing Hydrogens:** The simulation accuracy is dependent on the completeness of the input structure. If hydrogens are missing, the total electron density is under-represented, which will severely skew $I(0)$ and slightly alter the overall curve shape. Ensure your structures are fully protonated before calculation.
-3. **Static Representation:** A single PDB file is a static snapshot. Real Crystallography data is an ensemble average over all conformational states in solution. For flexible proteins, calculating the profile of a single structure will fail to capture the solution reality. We recommend integrating `synth-xtal` with ensemble generators for these cases.
+## 2. Calculation with the fast Fourier transform
+
+Summing over all atoms for every reflection is slow. Like most crystallographic software, synth-xtal takes a detour through real space:
+
+1. The electron density of each atom is added to a grid covering the unit cell.
+2. The space group symmetry is applied.
+3. A fast Fourier transform (FFT) of the grid gives all structure factors at once.
+
+Atoms with low B-factors have density peaks too sharp for the grid. To avoid the resulting errors, all atoms are *blurred* by an extra B-factor in real space, and the blur is divided out after the FFT. The test suite checks the result against the direct sum above.
+
+## 3. Ensembles
+
+If the input file has several models, such as an NMR ensemble, the density is averaged over the $N$ models before the FFT. This is equivalent to averaging complex structure factors:
+
+$$F(\mathbf{h}) = \frac{1}{N} \sum_{m=1}^{N} F_m(\mathbf{h})$$
+
+This describes Bragg diffraction from a crystal whose unit cells contain the different models at random. Diffuse scattering, which arises from the differences between unit cells, is not simulated.
+
+## 4. Bulk solvent
+
+Protein crystals typically contain about 50% disordered solvent, which mainly affects reflections at low resolution (roughly $d > 5$ Å). With `use_bulk_solvent=True` (`--bulk-solvent`), synth-xtal adds a flat solvent model:
+
+$$F_{total} = F_{protein} + k_{sol} \, e^{-B_{sol} s^2} \, F_{mask}$$
+
+$F_{mask}$ is the Fourier transform of a mask that is 1 in the solvent region and 0 elsewhere. The defaults, $k_{sol} = 0.35$ e/Å³ and $B_{sol} = 45$ Å², are typical values for protein crystals. They are not fitted to data.
+
+## 5. Models without a unit cell
+
+If the input has no unit cell, a $P\,1$ box is created around the model with a margin on each side (10 Å by default). The coordinates are shifted to fit in the box. Maps calculated from the output will therefore *not* overlay on the input model. A larger margin gives a larger cell and more reflections.
+
+## 6. Limits of validity
+
+- **Perfect data.** Amplitudes have no noise, no measurement uncertainties and no missing reflections.
+- **No anomalous scattering.** Friedel pairs, $F(\mathbf{h})$ and $F(-\mathbf{h})$, have equal amplitudes.
+- **Kinematic scattering.** Absorption, extinction, multiple scattering and radiation damage are ignored.
+- **Spherical atoms.** Bonding electrons and lone pairs are not described, which matters only at subatomic resolution.
+- **Input is used as is.** Missing hydrogens, side chains or ordered waters are missing from the structure factors too.
+
+## References
+
+- *International Tables for Crystallography*, Volume C, section 6.1.1.
+- Ten Eyck, L. F. (1977). Efficient structure-factor calculation for large molecules by the fast Fourier transform. *Acta Cryst.* A33, 486-492.
+- Jiang, J.-S. & Brünger, A. T. (1994). Protein hydration observed by X-ray diffraction. *J. Mol. Biol.* 243, 100-115.
+- Wojdyr, M. (2022). GEMMI: A library for structural biology. *J. Open Source Softw.* 7(73), 4200.

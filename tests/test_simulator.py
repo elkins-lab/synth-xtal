@@ -1,6 +1,7 @@
 import os
 import tempfile
 import gemmi
+import pytest
 
 from synth_xtal.simulator import simulate_diffraction
 
@@ -185,8 +186,9 @@ def test_simulate_diffraction_with_invalid_anisou():
         st.add_model(model)
         st.write_pdb(pdb_path)
 
-        # Ensure simulate_diffraction runs successfully and produces valid numbers
-        simulate_diffraction(pdb_path, mtz_path, d_min=3.0)
+        # Ensure simulate_diffraction warns, runs successfully and produces valid numbers
+        with pytest.warns(UserWarning, match="not positive definite"):
+            simulate_diffraction(pdb_path, mtz_path, d_min=3.0)
 
         import numpy as np
 

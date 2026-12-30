@@ -25,19 +25,10 @@ def test_experimental_validation():
         except Exception as e:
             pytest.skip(f"Failed to download test data from RCSB: {e}")
 
-        import gemmi
-
-        # Strip ANISOU records since 4LZT has a non-positive definite tensor that causes NaNs in simulation
-        st = gemmi.read_structure(pdb_path)
-        for model in st:
-            for chain in model:
-                for residue in chain:
-                    for atom in residue:
-                        atom.aniso = gemmi.SMat33f(0, 0, 0, 0, 0, 0)
-        st.write_pdb(pdb_path)
-
         # 2. Simulate structure factors at 1.5A resolution
-        simulate_diffraction(pdb_path, mtz_path, d_min=1.5, use_bulk_solvent=True)
+        # One of the 1183 ANISOU tensors in 4LZT is not positive definite
+        with pytest.warns(UserWarning, match="1 atom"):
+            simulate_diffraction(pdb_path, mtz_path, d_min=1.5, use_bulk_solvent=True)
 
         # 3. Read the calculated and experimental data
         calc_ds = rs.read_mtz(mtz_path)
@@ -67,9 +58,13 @@ def test_experimental_validation():
             mask = ~np.isnan(f_calc) & ~np.isnan(f_obs)
             corr, _ = pearsonr(f_calc[mask], f_obs[mask])
 
-        # For a raw, unscaled simulation without B-factor/solvent tuning,
-        # a Pearson correlation > 0.8 is extremely strong evidence of physical validity.
-        assert corr > 0.80, f"Correlation with experimental data is too low: {corr:.3f}"
+        assert corr > 0.95, f"Correlation with experimental data is too low: {corr:.3f}"
+
+        # R-factor after applying a single overall scale (no refinement of any kind)
+        scale = np.sum(f_calc[mask] * f_obs[mask]) / np.sum(f_calc[mask] ** 2)
+        r_factor = np.sum(np.abs(f_obs[mask] - scale * f_calc[mask])) / np.sum(f_obs[mask])
+        print(f"4LZT: n={mask.sum()} CC={corr:.3f} R={r_factor:.3f}")
+        assert r_factor < 0.15, f"R-factor against experimental data is too high: {r_factor:.3f}"
 
         # Also check correlation with deposited FC (should be even higher, ~0.99)
         if "FC" in merged.columns:

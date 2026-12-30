@@ -12,7 +12,7 @@ We only support the latest version of **synth-xtal**.
 
 We take the security of this project seriously. If you believe you have found a security vulnerability, please **do not open a public issue**.
 
-Instead, please report it privately by emailing the maintainer at [george@example.com](mailto:george@example.com).
+Instead, please report it privately through GitHub: [report a vulnerability](https://github.com/elkins-lab/synth-xtal/security/advisories/new).
 
 When reporting a vulnerability, please include:
 

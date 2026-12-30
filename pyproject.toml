@@ -12,10 +12,30 @@ license = {text = "MIT"}
 authors = [
     {name = "George Elkins"},
 ]
+keywords = [
+    "crystallography",
+    "x-ray-diffraction",
+    "structure-factors",
+    "mtz",
+    "pdb",
+    "mmcif",
+    "structural-biology",
+    "simulation",
+    "synthetic-data",
+]
 classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Physics",
 ]
 dependencies = [
     "gemmi",
@@ -34,12 +54,20 @@ dev = [
 test = [
     "pytest",
     "pytest-cov",
+    "scipy",
 ]
 docs = [
     "mkdocs>=1.6.0",
     "mkdocs-material>=9.5.0",
     "mkdocstrings[python]>=0.25.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/elkins-lab/synth-xtal"
+Documentation = "https://elkins-lab.github.io/synth-xtal/"
+Changelog = "https://github.com/elkins-lab/synth-xtal/blob/main/CHANGELOG.md"
+Issues = "https://github.com/elkins-lab/synth-xtal/issues"
+
 [project.scripts]
 synth-xtal = "synth_xtal.cli:main"
 

@@ -28,7 +28,7 @@ Extracted from the [synth-pdb](https://github.com/elkins-lab/synth-pdb) ecosyste
 
 ## Features
 - **Diffraction Simulation:** Direct generation of complex structure factors from atomic coordinates using `gemmi.DensityCalculatorX`.
-- **Ensemble Averaging:** Calculates coherent scattering intensities over an ensemble of structural models.
+- **Ensemble Averaging:** Calculates structure factors from the average density of an ensemble of structural models.
 - **Pythonic Data Structures:** Outputs are formatted to `reciprocalspaceship.DataSet` objects for seamless downstream integration with standard ML/data-science tools (Pandas).
 
 ## Installation
@@ -60,6 +60,8 @@ synth-xtal input.pdb -o simulated.mtz --margin 15.0
 - `-o`, `--output`: Save structure factor data to an `.mtz` file (Required).
 - `-d`, `--resolution`: High resolution limit in Ångströms (default: 2.0).
 - `--margin`: Margin in Ångströms for the unit cell bounding box if the input lacks a defined unit cell (default: 10.0).
+- `--bulk-solvent`: Enable flat bulk solvent modeling. Adjust it with `--k-sol` (default: 0.35) and `--b-sol` (default: 45.0).
+- `--ignore-anisou`: Ignore all `ANISOU` records and use isotropic B-factors. By default, only invalid records are ignored.
 
 ## Quick Start
 
