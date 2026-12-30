@@ -1,0 +1,1231 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Simulate X-ray crystallography diffraction data from atomic models">
+      
+      
+        <meta name="author" content="George Elkins">
+      
+      
+        <link rel="canonical" href="https://elkins-lab.github.io/synth-xtal/science/">
+      
+      
+        <link rel="prev" href="../api/">
+      
+      
+        <link rel="next" href="../validation/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Science - synth-xtal</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#scientific-background" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="synth-xtal" class="md-header__button md-logo" aria-label="synth-xtal" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            synth-xtal
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Science
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/elkins-lab/synth-xtal" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    elkins-lab/synth-xtal
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="synth-xtal" class="md-nav__button md-logo" aria-label="synth-xtal" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    synth-xtal
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/elkins-lab/synth-xtal" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    elkins-lab/synth-xtal
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Science
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Science
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-structure-factors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Structure factors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Structure factors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#atomic-scattering-factors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atomic scattering factors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#atomic-displacement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atomic displacement
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-calculation-with-the-fast-fourier-transform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Calculation with the fast Fourier transform
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-ensembles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Ensembles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-bulk-solvent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Bulk solvent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-models-without-a-unit-cell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Models without a unit cell
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-simulated-observations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Simulated observations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-anomalous-scattering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Anomalous scattering
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-limits-of-validity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Limits of validity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scientific Validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/01_crystallography_basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🧪 Crystallography Basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/02_experimental_validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📊 Experimental Validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/03_virtual_crystallography_lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtual Crystallography Lab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/04_simulated_experimental_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulated Experimental Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/05_sad_phasing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solving a Structure with SAD Phasing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/06_solution_and_crystal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Same Protein in Solution and in a Crystal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SECURITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-structure-factors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Structure factors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Structure factors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#atomic-scattering-factors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atomic scattering factors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#atomic-displacement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atomic displacement
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-calculation-with-the-fast-fourier-transform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Calculation with the fast Fourier transform
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-ensembles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Ensembles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-bulk-solvent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Bulk solvent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-models-without-a-unit-cell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Models without a unit cell
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-simulated-observations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Simulated observations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-anomalous-scattering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Anomalous scattering
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-limits-of-validity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Limits of validity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="scientific-background">Scientific Background</h1>
+<p><strong>synth-xtal</strong> calculates the structure factors that a crystal of a given atomic model would produce. This page describes the model behind the numbers and where it stops being valid.</p>
+<h2 id="1-structure-factors">1. Structure factors</h2>
+<p>A crystal diffracts X-rays only in discrete directions, labelled by the Miller indices <span class="arithmatex">\(\mathbf{h} = (h, k, l)\)</span>. Each reflection has a complex structure factor, which is a sum over all atoms <span class="arithmatex">\(j\)</span> in the unit cell:</p>
+<div class="arithmatex">\[F(\mathbf{h}) = \sum_j o_j \, f_j(s) \, T_j(\mathbf{h}) \, e^{2\pi i \, \mathbf{h} \cdot \mathbf{x}_j}\]</div>
+<p>Where:</p>
+<ul>
+<li><span class="arithmatex">\(\mathbf{x}_j\)</span> is the position of the atom in fractional coordinates, and <span class="arithmatex">\(o_j\)</span> its occupancy.</li>
+<li><span class="arithmatex">\(f_j\)</span> is the atomic scattering factor, which depends on <span class="arithmatex">\(s = \sin\theta / \lambda = 1/(2d)\)</span>.</li>
+<li><span class="arithmatex">\(T_j\)</span> describes the smearing of the atom by thermal motion and disorder.</li>
+</ul>
+<p>The output file contains the amplitude <span class="arithmatex">\(|F|\)</span> (column <code>FC</code>) and the phase in degrees (column <code>PHIC</code>). An experiment measures intensities, which are proportional to <span class="arithmatex">\(|F|^2\)</span>. The phases are lost, which is the <em>phase problem</em> of crystallography.</p>
+<h3 id="atomic-scattering-factors">Atomic scattering factors</h3>
+<p>Scattering factors are approximated by a sum of Gaussians and a constant:</p>
+<div class="arithmatex">\[f(s) = c + \sum_{k=1}^{4} a_k \, e^{-b_k s^2}\]</div>
+<p>The coefficients are the X-ray form factors from the <em>International Tables for Crystallography</em>, as provided by <a href="https://gemmi.readthedocs.io/">gemmi</a>.</p>
+<h3 id="atomic-displacement">Atomic displacement</h3>
+<p>For an isotropic B-factor:</p>
+<div class="arithmatex">\[T(s) = e^{-B s^2}\]</div>
+<p>If the model contains anisotropic displacement parameters (<code>ANISOU</code> records), they are used instead. A displacement tensor must be positive definite to be physically meaningful. Tensors that are not are replaced by the isotropic B-factor of the same atom, and a warning is given. Use <code>ignore_anisou=True</code> (<code>--ignore-anisou</code>) to treat all atoms as isotropic.</p>
+<h2 id="2-calculation-with-the-fast-fourier-transform">2. Calculation with the fast Fourier transform</h2>
+<p>Summing over all atoms for every reflection is slow. Like most crystallographic software, synth-xtal takes a detour through real space:</p>
+<ol>
+<li>The electron density of each atom is added to a grid covering the unit cell.</li>
+<li>The space group symmetry is applied.</li>
+<li>A fast Fourier transform (FFT) of the grid gives all structure factors at once.</li>
+</ol>
+<p>Atoms with low B-factors have density peaks too sharp for the grid. To avoid the resulting errors, all atoms are <em>blurred</em> by an extra B-factor in real space, and the blur is divided out after the FFT. The test suite checks the result against the direct sum above.</p>
+<h2 id="3-ensembles">3. Ensembles</h2>
+<p>If the input file has several models, such as an NMR ensemble, the density is averaged over the <span class="arithmatex">\(N\)</span> models before the FFT. This is equivalent to averaging complex structure factors:</p>
+<div class="arithmatex">\[F(\mathbf{h}) = \frac{1}{N} \sum_{m=1}^{N} F_m(\mathbf{h})\]</div>
+<p>This describes Bragg diffraction from a crystal whose unit cells contain the different models at random. Diffuse scattering, which arises from the differences between unit cells, is not simulated.</p>
+<h2 id="4-bulk-solvent">4. Bulk solvent</h2>
+<p>Protein crystals typically contain about 50% disordered solvent, which mainly affects reflections at low resolution (roughly <span class="arithmatex">\(d &gt; 5\)</span> Å). With <code>use_bulk_solvent=True</code> (<code>--bulk-solvent</code>), synth-xtal adds a flat solvent model:</p>
+<div class="arithmatex">\[F_{total} = F_{protein} + k_{sol} \, e^{-B_{sol} s^2} \, F_{mask}\]</div>
+<p><span class="arithmatex">\(F_{mask}\)</span> is the Fourier transform of a mask that is 1 in the solvent region and 0 elsewhere. The solvent region is found with the atomic radii used by the refinement program Refmac, as provided by gemmi. The defaults, <span class="arithmatex">\(k_{sol} = 0.35\)</span> e/Å³ and <span class="arithmatex">\(B_{sol} = 45\)</span> Å², are typical values for protein crystals. They are not fitted to data.</p>
+<h2 id="5-models-without-a-unit-cell">5. Models without a unit cell</h2>
+<p>If the input has no unit cell, a <span class="arithmatex">\(P\,1\)</span> box is created around the model with a margin on each side (10 Å by default). The coordinates are shifted to fit in the box, without changing the input. Maps calculated from the output will therefore <em>not</em> overlay on the input model. They overlay on the shifted model, which <code>place_in_unit_cell()</code> returns. A larger margin gives a larger cell and more reflections.</p>
+<h2 id="6-simulated-observations">6. Simulated observations</h2>
+<p><code>simulate_observations()</code> (<code>--observations</code>) turns calculated structure factors into data like those from an experiment. The true intensity is <span class="arithmatex">\(I = F^2\)</span>. In units of counts <span class="arithmatex">\(n\)</span>, its variance has three parts:</p>
+<div class="arithmatex">\[\sigma^2 = n + b + (p \, n)^2\]</div>
+<ul>
+<li><span class="arithmatex">\(n\)</span> is the counting statistics of the signal (Poisson noise, approximated by a normal distribution).</li>
+<li><span class="arithmatex">\(b\)</span> is the counting statistics of the background, which is the same for all reflections. It is set relative to the mean signal in the outer shell (<code>background</code>, 10 by default).</li>
+<li><span class="arithmatex">\(p\)</span> is a systematic error proportional to the intensity (<code>systematic_error</code>, 3% by default). It limits <span class="arithmatex">\(I/\sigma(I)\)</span> of strong reflections to <span class="arithmatex">\(1/p\)</span>.</li>
+</ul>
+<p>The number of counts per unit of intensity is chosen to give the requested mean <span class="arithmatex">\(I/\sigma(I)\)</span> in the outer shell, the 10% of reflections with the highest resolution (<code>i_over_sigma</code>, 2 by default). With these defaults, the signal-to-noise ratio falls with resolution in a similar way to real data, but at low resolution real data are often stronger.</p>
+<p>Weak intensities can be negative. Amplitudes are therefore not square roots, but are estimated with the method of French &amp; Wilson (1978), as implemented in <a href="https://rs-station.github.io/reciprocalspaceship/">reciprocalspaceship</a>.</p>
+<p>This model is simplified. The background does not depend on resolution, the reported uncertainties are exactly right, and missing reflections are spread at random instead of in wedges. There are no outliers, ice rings, twinning or radiation damage.</p>
+<h2 id="7-anomalous-scattering">7. Anomalous scattering</h2>
+<p>Close to an absorption edge, the scattering factor of an atom depends on the wavelength and becomes complex:</p>
+<div class="arithmatex">\[f(s, \lambda) = f_0(s) + f'(\lambda) + i f''(\lambda)\]</div>
+<p>The structure factor then has two parts, <span class="arithmatex">\(A\)</span> from the real terms <span class="arithmatex">\(f_0 + f'\)</span> and <span class="arithmatex">\(B\)</span> from <span class="arithmatex">\(f''\)</span>. Both follow from the sum in section 1, and are calculated from separate density maps:</p>
+<div class="arithmatex">\[F(\mathbf{h}) = A(\mathbf{h}) + i B(\mathbf{h}) \qquad F(-\mathbf{h})^* = A(\mathbf{h}) - i B(\mathbf{h})\]</div>
+<p>The Friedel mates <span class="arithmatex">\(F(\mathbf{h})\)</span> and <span class="arithmatex">\(F(-\mathbf{h})\)</span> therefore have different amplitudes. The difference reveals the positions of the anomalous scatterers, and is the basis of SAD and MAD phasing. For centric reflections, the amplitudes stay equal.</p>
+<p>With a <code>wavelength</code> (<code>--wavelength</code>), the output has these columns in addition:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FC</code>, <code>PHIC</code></td>
+<td><span class="arithmatex">\(A\)</span>, which includes <span class="arithmatex">\(f'\)</span> but not <span class="arithmatex">\(f''\)</span></td>
+</tr>
+<tr>
+<td><code>FC(+)</code>, <code>PHIC(+)</code></td>
+<td><span class="arithmatex">\(F(\mathbf{h})\)</span></td>
+</tr>
+<tr>
+<td><code>FC(-)</code>, <code>PHIC(-)</code></td>
+<td><span class="arithmatex">\(F(-\mathbf{h})^*\)</span>, so the phase has the opposite sign to that of <span class="arithmatex">\(F(-\mathbf{h})\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Values of <span class="arithmatex">\(f'\)</span> and <span class="arithmatex">\(f''\)</span></strong> are calculated for every element with the Cromer-Liberman method, as provided by gemmi. It treats atoms as isolated, so it is not accurate within a few eV of an absorption edge, where the chemical environment matters. For data at a peak or inflection point, give values from a fluorescence scan with <code>anomalous_factors</code> (<code>--anomalous-factors</code>). Both are taken as independent of resolution, and the bulk solvent has no anomalous scattering.</p>
+<p><strong>Simulated observations</strong> include both mates as independent measurements, each with twice the variance of their mean. Anomalous differences are small, typically 1-5% of the amplitude, so noise hides them easily. The table shows the correlation between true and observed differences to 2 Å, for sulfur and chlorine in lysozyme at 2.0 Å wavelength (2G4P) and for 5E1N at 0.9785 Å:</p>
+<table>
+<thead>
+<tr>
+<th><code>i_over_sigma</code></th>
+<th><code>systematic_error</code></th>
+<th>2G4P</th>
+<th>5E1N</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 (default)</td>
+<td>0.03 (default)</td>
+<td>0.19</td>
+<td>0.27</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0.03</td>
+<td>0.51</td>
+<td>0.69</td>
+</tr>
+<tr>
+<td>30</td>
+<td>0.01</td>
+<td>0.86</td>
+<td>0.93</td>
+</tr>
+</tbody>
+</table>
+<p>For phasing, use an <code>i_over_sigma</code> well above the default. In an experiment, this corresponds to measuring every reflection many times.</p>
+<h2 id="8-limits-of-validity">8. Limits of validity</h2>
+<ul>
+<li><strong>Perfect data.</strong> <code>FC</code> has no noise, no measurement uncertainties and no missing reflections. See section 6 for simulated observations.</li>
+<li><strong>No anomalous scattering by default.</strong> Friedel mates have equal amplitudes unless a wavelength or anomalous scattering factors are given. See section 7.</li>
+<li><strong>Kinematic scattering.</strong> Absorption, extinction, multiple scattering and radiation damage are ignored.</li>
+<li><strong>Spherical atoms.</strong> Bonding electrons and lone pairs are not described, which matters only at subatomic resolution.</li>
+<li><strong>Input is used as is.</strong> Missing hydrogens, side chains or ordered waters are missing from the structure factors too.</li>
+</ul>
+<h2 id="references">References</h2>
+<ul>
+<li><em>International Tables for Crystallography</em>, Volume C, section 6.1.1.</li>
+<li>Ten Eyck, L. F. (1977). Efficient structure-factor calculation for large molecules by the fast Fourier transform. <em>Acta Cryst.</em> A33, 486-492.</li>
+<li>Cromer, D. T. &amp; Liberman, D. A. (1981). Anomalous dispersion calculations near to and on the long-wavelength side of an absorption edge. <em>Acta Cryst.</em> A37, 267-268.</li>
+<li>French, S. &amp; Wilson, K. (1978). On the treatment of negative intensity observations. <em>Acta Cryst.</em> A34, 517-525.</li>
+<li>Jiang, J.-S. &amp; Brünger, A. T. (1994). Protein hydration observed by X-ray diffraction. <em>J. Mol. Biol.</em> 243, 100-115.</li>
+<li>Wojdyr, M. (2022). GEMMI: A library for structural biology. <em>J. Open Source Softw.</em> 7(73), 4200.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
+/* Shared by full pages and Material's instant navigation. */
+(() => {
+  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
+  if (window.mkdocsJupyterMathJax) return;
+
+  let loading;
+  let queue = Promise.resolve();
+  let previous = [];
+
+  const ready = async () => {
+    if (!loading) {
+      loading = (async () => {
+        let math = window.MathJax;
+        if (!math?.typesetPromise) {
+          const url = new URL(config.url, document.baseURI).href;
+          const existing = Array.from(document.scripts).find(script =>
+            script.src && (script.src === url || script.id === 'MathJax-script' ||
+              (/mathjax/i.test(script.src) &&
+               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
+          if (existing) {
+            if (!math?.startup?.promise) {
+              await new Promise((resolve, reject) => {
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', reject, { once: true });
+              });
+            }
+          } else {
+            // Keep site macros, delimiters and startup hooks when supplied.
+            const options = math || {};
+            window.MathJax = {
+              ...options,
+              loader: {
+                ...options.loader,
+                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
+              },
+              startup: { typeset: false, ...options.startup },
+              tex: {
+                tags: 'ams',
+                useLabelIds: true,
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                ...options.tex
+              }
+            };
+            await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = config.url;
+              script.id = 'MathJax-script';
+              script.async = true;
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+        }
+        math = window.MathJax;
+        await math.startup.promise;
+        return math;
+      })();
+    }
+    const math = await loading;
+    // A site owner can extend the v3 queue again on each navigation.
+    await math.startup.promise;
+    return math;
+  };
+
+  const unrendered = node => {
+    if (node.matches('mjx-container')) return [];
+    if (!node.querySelector('mjx-container')) return [node];
+    // In v3, scanning generated assistive MathML again produces nested output.
+    return Array.from(node.children).flatMap(unrendered);
+  };
+
+  const refresh = () => {
+    // A separate chain also serializes v3, without changing v4's startup promise.
+    queue = queue.then(async () => {
+      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
+      if (!notebooks.length && !previous.length) return;
+      if (notebooks.length === previous.length &&
+          notebooks.every((node, index) => node === previous[index])) return;
+      const math = await ready();
+      if (previous.length) {
+        math.typesetClear(previous);
+        math.texReset();
+      }
+      previous = notebooks.filter(node => node.isConnected);
+      const pending = previous.flatMap(unrendered);
+      if (pending.length) await math.typesetPromise(pending);
+    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
+    return queue;
+  };
+
+  window.mkdocsJupyterMathJax = { refresh };
+  const start = () => {
+    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
+    else refresh();
+  };
+  // Theme bundles and user-provided MathJax scripts can follow notebook content.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else start();
+})();
+
+</script>
+</body>
+</html>

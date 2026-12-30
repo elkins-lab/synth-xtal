@@ -1,0 +1,3254 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Simulate X-ray crystallography diffraction data from atomic models">
+      
+      
+        <meta name="author" content="George Elkins">
+      
+      
+        <link rel="canonical" href="https://elkins-lab.github.io/synth-xtal/api/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../science/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>API Reference - synth-xtal</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#api-reference" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="synth-xtal" class="md-header__button md-logo" aria-label="synth-xtal" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            synth-xtal
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              API Reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/elkins-lab/synth-xtal" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    elkins-lab/synth-xtal
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="synth-xtal" class="md-nav__button md-logo" aria-label="synth-xtal" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    synth-xtal
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/elkins-lab/synth-xtal" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    elkins-lab/synth-xtal
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#synth_xtal.simulator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        simulator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#synth_xtal.simulator.calculate_structure_factors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        calculate_structure_factors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#synth_xtal.simulator.place_in_unit_cell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        place_in_unit_cell
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#synth_xtal.simulator.simulate_diffraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        simulate_diffraction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#synth_xtal.simulator.calculate_bounding_box" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        calculate_bounding_box
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#synth_xtal.observations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        observations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#synth_xtal.observations.simulate_observations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        simulate_observations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#synth_xtal.cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cli
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#synth_xtal.cli.main" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        main
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../science/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Science
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scientific Validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/01_crystallography_basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🧪 Crystallography Basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/02_experimental_validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📊 Experimental Validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/03_virtual_crystallography_lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtual Crystallography Lab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/04_simulated_experimental_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulated Experimental Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/05_sad_phasing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solving a Structure with SAD Phasing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/06_solution_and_crystal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Same Protein in Solution and in a Crystal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SECURITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#synth_xtal.simulator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        simulator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#synth_xtal.simulator.calculate_structure_factors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        calculate_structure_factors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#synth_xtal.simulator.place_in_unit_cell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        place_in_unit_cell
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#synth_xtal.simulator.simulate_diffraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        simulate_diffraction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#synth_xtal.simulator.calculate_bounding_box" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        calculate_bounding_box
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#synth_xtal.observations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        observations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#synth_xtal.observations.simulate_observations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        simulate_observations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#synth_xtal.cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cli
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#synth_xtal.cli.main" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        main
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="api-reference">API Reference</h1>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="synth_xtal.simulator"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="synth_xtal.simulator.calculate_structure_factors" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">calculate_structure_factors</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">d_min</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">use_bulk_solvent</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">k_sol</span><span class="o">=</span><span class="mf">0.35</span><span class="p">,</span> <span class="n">b_sol</span><span class="o">=</span><span class="mf">45.0</span><span class="p">,</span> <span class="n">ignore_anisou</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">anomalous_factors</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Calculate structure factors from an atomic model.</p>
+<p>If the model has no unit cell, a P 1 cell is generated with the specified margin,
+and the structure factors are those of the model shifted into that cell. Use
+place_in_unit_cell() to get the shifted model.</p>
+<p>With a wavelength or anomalous_factors, anomalous scattering is included, and the
+result has separate values for the Friedel mates F(h) and F(-h).</p>
+<p>Multi-model structures are treated as an ensemble: the structure factors are those
+of the density averaged over all models.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>structure</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | <span title="os.PathLike">PathLike</span>[<span title="str">str</span>] | <span title="gemmi.Structure">Structure</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A gemmi Structure, which is not modified, or the path to a PDB or
+mmCIF file.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>d_min</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>High resolution limit in Angstroms.</p>
+              </div>
+            </td>
+            <td>
+                  <code>2.0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>margin</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Padding in Angstroms around the model when a unit cell is generated.</p>
+              </div>
+            </td>
+            <td>
+                  <code>10.0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>use_bulk_solvent</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Add a flat bulk solvent contribution.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>k_sol</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Bulk solvent scale factor.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.35</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>b_sol</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Bulk solvent B-factor.</p>
+              </div>
+            </td>
+            <td>
+                  <code>45.0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>ignore_anisou</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Use isotropic B-factors for every atom. By default, only
+tensors that are not positive definite are replaced, with a warning.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>wavelength</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>X-ray wavelength in Angstroms. The anomalous scattering factors f' and
+f'' of all elements are calculated for it with the Cromer-Liberman method. By
+default, there is no anomalous scattering.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>anomalous_factors</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Mapping">Mapping</span>[<span title="str">str</span>, <span title="tuple">tuple</span>[<span title="float">float</span>, <span title="float">float</span>]] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Values of (f', f'') in electrons by element, for example
+{"Se": (-8.0, 4.5)}. They replace the calculated values, which are not accurate
+close to an absorption edge. Without a wavelength, all other elements have no
+anomalous scattering.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="reciprocalspaceship.DataSet">DataSet</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A DataSet indexed by H, K and L, with amplitudes in the column FC and phases in</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="reciprocalspaceship.DataSet">DataSet</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>degrees in the column PHIC. It also holds the unit cell and space group.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="reciprocalspaceship.DataSet">DataSet</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>With anomalous scattering, FC and PHIC include f' but not f''. The columns FC(+),</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="reciprocalspaceship.DataSet">DataSet</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>PHIC(+), FC(-) and PHIC(-) include both, for the reflections h and -h. PHIC(-) is</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="reciprocalspaceship.DataSet">DataSet</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the phase of the complex conjugate of F(-h), the convention of reciprocalspaceship,</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="reciprocalspaceship.DataSet">DataSet</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>so that it is close to PHIC(+).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If d_min or wavelength is not positive, if anomalous_factors is not
+valid, or if the structure has no atoms or no valid space group.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>synth_xtal/simulator.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">156</span>
+<span class="normal">157</span>
+<span class="normal">158</span>
+<span class="normal">159</span>
+<span class="normal">160</span>
+<span class="normal">161</span>
+<span class="normal">162</span>
+<span class="normal">163</span>
+<span class="normal">164</span>
+<span class="normal">165</span>
+<span class="normal">166</span>
+<span class="normal">167</span>
+<span class="normal">168</span>
+<span class="normal">169</span>
+<span class="normal">170</span>
+<span class="normal">171</span>
+<span class="normal">172</span>
+<span class="normal">173</span>
+<span class="normal">174</span>
+<span class="normal">175</span>
+<span class="normal">176</span>
+<span class="normal">177</span>
+<span class="normal">178</span>
+<span class="normal">179</span>
+<span class="normal">180</span>
+<span class="normal">181</span>
+<span class="normal">182</span>
+<span class="normal">183</span>
+<span class="normal">184</span>
+<span class="normal">185</span>
+<span class="normal">186</span>
+<span class="normal">187</span>
+<span class="normal">188</span>
+<span class="normal">189</span>
+<span class="normal">190</span>
+<span class="normal">191</span>
+<span class="normal">192</span>
+<span class="normal">193</span>
+<span class="normal">194</span>
+<span class="normal">195</span>
+<span class="normal">196</span>
+<span class="normal">197</span>
+<span class="normal">198</span>
+<span class="normal">199</span>
+<span class="normal">200</span>
+<span class="normal">201</span>
+<span class="normal">202</span>
+<span class="normal">203</span>
+<span class="normal">204</span>
+<span class="normal">205</span>
+<span class="normal">206</span>
+<span class="normal">207</span>
+<span class="normal">208</span>
+<span class="normal">209</span>
+<span class="normal">210</span>
+<span class="normal">211</span>
+<span class="normal">212</span>
+<span class="normal">213</span>
+<span class="normal">214</span>
+<span class="normal">215</span>
+<span class="normal">216</span>
+<span class="normal">217</span>
+<span class="normal">218</span>
+<span class="normal">219</span>
+<span class="normal">220</span>
+<span class="normal">221</span>
+<span class="normal">222</span>
+<span class="normal">223</span>
+<span class="normal">224</span>
+<span class="normal">225</span>
+<span class="normal">226</span>
+<span class="normal">227</span>
+<span class="normal">228</span>
+<span class="normal">229</span>
+<span class="normal">230</span>
+<span class="normal">231</span>
+<span class="normal">232</span>
+<span class="normal">233</span>
+<span class="normal">234</span>
+<span class="normal">235</span>
+<span class="normal">236</span>
+<span class="normal">237</span>
+<span class="normal">238</span>
+<span class="normal">239</span>
+<span class="normal">240</span>
+<span class="normal">241</span>
+<span class="normal">242</span>
+<span class="normal">243</span>
+<span class="normal">244</span>
+<span class="normal">245</span>
+<span class="normal">246</span>
+<span class="normal">247</span>
+<span class="normal">248</span>
+<span class="normal">249</span>
+<span class="normal">250</span>
+<span class="normal">251</span>
+<span class="normal">252</span>
+<span class="normal">253</span>
+<span class="normal">254</span>
+<span class="normal">255</span>
+<span class="normal">256</span>
+<span class="normal">257</span>
+<span class="normal">258</span>
+<span class="normal">259</span>
+<span class="normal">260</span>
+<span class="normal">261</span>
+<span class="normal">262</span>
+<span class="normal">263</span>
+<span class="normal">264</span>
+<span class="normal">265</span>
+<span class="normal">266</span>
+<span class="normal">267</span>
+<span class="normal">268</span>
+<span class="normal">269</span>
+<span class="normal">270</span>
+<span class="normal">271</span>
+<span class="normal">272</span>
+<span class="normal">273</span>
+<span class="normal">274</span>
+<span class="normal">275</span>
+<span class="normal">276</span>
+<span class="normal">277</span>
+<span class="normal">278</span>
+<span class="normal">279</span>
+<span class="normal">280</span>
+<span class="normal">281</span>
+<span class="normal">282</span>
+<span class="normal">283</span>
+<span class="normal">284</span>
+<span class="normal">285</span>
+<span class="normal">286</span>
+<span class="normal">287</span>
+<span class="normal">288</span>
+<span class="normal">289</span>
+<span class="normal">290</span>
+<span class="normal">291</span>
+<span class="normal">292</span>
+<span class="normal">293</span>
+<span class="normal">294</span>
+<span class="normal">295</span>
+<span class="normal">296</span>
+<span class="normal">297</span>
+<span class="normal">298</span>
+<span class="normal">299</span>
+<span class="normal">300</span>
+<span class="normal">301</span>
+<span class="normal">302</span>
+<span class="normal">303</span>
+<span class="normal">304</span>
+<span class="normal">305</span>
+<span class="normal">306</span>
+<span class="normal">307</span>
+<span class="normal">308</span>
+<span class="normal">309</span>
+<span class="normal">310</span>
+<span class="normal">311</span>
+<span class="normal">312</span>
+<span class="normal">313</span>
+<span class="normal">314</span>
+<span class="normal">315</span>
+<span class="normal">316</span>
+<span class="normal">317</span>
+<span class="normal">318</span>
+<span class="normal">319</span>
+<span class="normal">320</span>
+<span class="normal">321</span>
+<span class="normal">322</span>
+<span class="normal">323</span>
+<span class="normal">324</span>
+<span class="normal">325</span>
+<span class="normal">326</span>
+<span class="normal">327</span>
+<span class="normal">328</span>
+<span class="normal">329</span>
+<span class="normal">330</span>
+<span class="normal">331</span>
+<span class="normal">332</span>
+<span class="normal">333</span>
+<span class="normal">334</span>
+<span class="normal">335</span>
+<span class="normal">336</span>
+<span class="normal">337</span>
+<span class="normal">338</span>
+<span class="normal">339</span>
+<span class="normal">340</span>
+<span class="normal">341</span>
+<span class="normal">342</span>
+<span class="normal">343</span>
+<span class="normal">344</span>
+<span class="normal">345</span>
+<span class="normal">346</span>
+<span class="normal">347</span>
+<span class="normal">348</span>
+<span class="normal">349</span>
+<span class="normal">350</span>
+<span class="normal">351</span>
+<span class="normal">352</span>
+<span class="normal">353</span>
+<span class="normal">354</span>
+<span class="normal">355</span>
+<span class="normal">356</span>
+<span class="normal">357</span>
+<span class="normal">358</span>
+<span class="normal">359</span>
+<span class="normal">360</span>
+<span class="normal">361</span>
+<span class="normal">362</span>
+<span class="normal">363</span>
+<span class="normal">364</span>
+<span class="normal">365</span>
+<span class="normal">366</span>
+<span class="normal">367</span>
+<span class="normal">368</span>
+<span class="normal">369</span>
+<span class="normal">370</span>
+<span class="normal">371</span>
+<span class="normal">372</span>
+<span class="normal">373</span>
+<span class="normal">374</span>
+<span class="normal">375</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">calculate_structure_factors</span><span class="p">(</span>
+    <span class="n">structure</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">Structure</span><span class="p">,</span>
+    <span class="n">d_min</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span><span class="p">,</span>
+    <span class="n">margin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">10.0</span><span class="p">,</span>
+    <span class="n">use_bulk_solvent</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">k_sol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.35</span><span class="p">,</span>
+    <span class="n">b_sol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">45.0</span><span class="p">,</span>
+    <span class="n">ignore_anisou</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">wavelength</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">anomalous_factors</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">rs</span><span class="o">.</span><span class="n">DataSet</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Calculate structure factors from an atomic model.</span>
+
+<span class="sd">    If the model has no unit cell, a P 1 cell is generated with the specified margin,</span>
+<span class="sd">    and the structure factors are those of the model shifted into that cell. Use</span>
+<span class="sd">    place_in_unit_cell() to get the shifted model.</span>
+
+<span class="sd">    With a wavelength or anomalous_factors, anomalous scattering is included, and the</span>
+<span class="sd">    result has separate values for the Friedel mates F(h) and F(-h).</span>
+
+<span class="sd">    Multi-model structures are treated as an ensemble: the structure factors are those</span>
+<span class="sd">    of the density averaged over all models.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        structure: A gemmi Structure, which is not modified, or the path to a PDB or</span>
+<span class="sd">            mmCIF file.</span>
+<span class="sd">        d_min: High resolution limit in Angstroms.</span>
+<span class="sd">        margin: Padding in Angstroms around the model when a unit cell is generated.</span>
+<span class="sd">        use_bulk_solvent: Add a flat bulk solvent contribution.</span>
+<span class="sd">        k_sol: Bulk solvent scale factor.</span>
+<span class="sd">        b_sol: Bulk solvent B-factor.</span>
+<span class="sd">        ignore_anisou: Use isotropic B-factors for every atom. By default, only</span>
+<span class="sd">            tensors that are not positive definite are replaced, with a warning.</span>
+<span class="sd">        wavelength: X-ray wavelength in Angstroms. The anomalous scattering factors f' and</span>
+<span class="sd">            f'' of all elements are calculated for it with the Cromer-Liberman method. By</span>
+<span class="sd">            default, there is no anomalous scattering.</span>
+<span class="sd">        anomalous_factors: Values of (f', f'') in electrons by element, for example</span>
+<span class="sd">            {"Se": (-8.0, 4.5)}. They replace the calculated values, which are not accurate</span>
+<span class="sd">            close to an absorption edge. Without a wavelength, all other elements have no</span>
+<span class="sd">            anomalous scattering.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        A DataSet indexed by H, K and L, with amplitudes in the column FC and phases in</span>
+<span class="sd">        degrees in the column PHIC. It also holds the unit cell and space group.</span>
+
+<span class="sd">        With anomalous scattering, FC and PHIC include f' but not f''. The columns FC(+),</span>
+<span class="sd">        PHIC(+), FC(-) and PHIC(-) include both, for the reflections h and -h. PHIC(-) is</span>
+<span class="sd">        the phase of the complex conjugate of F(-h), the convention of reciprocalspaceship,</span>
+<span class="sd">        so that it is close to PHIC(+).</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If d_min or wavelength is not positive, if anomalous_factors is not</span>
+<span class="sd">            valid, or if the structure has no atoms or no valid space group.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">d_min</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"d_min must be positive, not </span><span class="si">{</span><span class="n">d_min</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">st</span><span class="p">,</span> <span class="n">source</span> <span class="o">=</span> <span class="n">_load_structure</span><span class="p">(</span><span class="n">structure</span><span class="p">)</span>
+
+    <span class="n">num_reset</span> <span class="o">=</span> <span class="n">_reset_anisou</span><span class="p">(</span><span class="n">st</span><span class="p">,</span> <span class="n">only_invalid</span><span class="o">=</span><span class="ow">not</span> <span class="n">ignore_anisou</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">num_reset</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">ignore_anisou</span><span class="p">:</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">num_reset</span><span class="si">}</span><span class="s2"> atom(s) have ANISOU tensors that are not positive definite; "</span>
+            <span class="s2">"using their isotropic B-factors instead."</span><span class="p">,</span>
+            <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="n">_add_missing_unit_cell</span><span class="p">(</span><span class="n">st</span><span class="p">,</span> <span class="n">margin</span><span class="p">,</span> <span class="n">source</span><span class="p">)</span>
+
+    <span class="n">sg</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">find_spacegroup</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">sg</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">spacegroup_hm</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="n">problem</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Unknown space group '</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">'"</span> <span class="k">if</span> <span class="n">name</span> <span class="k">else</span> <span class="s2">"No space group"</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">problem</span><span class="si">}</span><span class="s2"> in </span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s2">. A unit cell is defined, so a valid space group is needed "</span>
+            <span class="s2">"too, such as 'P 1' or 'P 21 21 21' (CRYST1 record in PDB files, "</span>
+            <span class="s2">"_symmetry.space_group_name_H-M in mmCIF files)."</span>
+        <span class="p">)</span>
+
+    <span class="n">anomalous</span> <span class="o">=</span> <span class="n">wavelength</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">bool</span><span class="p">(</span><span class="n">anomalous_factors</span><span class="p">)</span>
+    <span class="n">factors</span> <span class="o">=</span> <span class="n">_anomalous_factors</span><span class="p">(</span><span class="n">st</span><span class="p">,</span> <span class="n">wavelength</span><span class="p">,</span> <span class="n">anomalous_factors</span><span class="p">)</span>
+
+    <span class="c1"># We will use gemmi's DensityCalculatorX and reciprocalspaceship</span>
+    <span class="c1"># to calculate and write structure factors.</span>
+    <span class="n">dc</span> <span class="o">=</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">DensityCalculatorX</span><span class="p">()</span>
+    <span class="n">dc</span><span class="o">.</span><span class="n">d_min</span> <span class="o">=</span> <span class="n">d_min</span>
+
+    <span class="c1"># Apply cell and spacegroup to density calculator</span>
+    <span class="n">dc</span><span class="o">.</span><span class="n">set_grid_cell_and_spacegroup</span><span class="p">(</span><span class="n">st</span><span class="p">)</span>
+
+    <span class="c1"># Sharp atoms (low B-factors) are poorly sampled by the grid. Blur them while they are</span>
+    <span class="c1"># in real space; prepare_asu_data() removes the blur again in reciprocal space.</span>
+    <span class="c1"># The most demanding model determines the blur for the whole ensemble.</span>
+    <span class="n">blur</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">st</span><span class="p">:</span>
+        <span class="n">dc</span><span class="o">.</span><span class="n">set_refmac_compatible_blur</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+        <span class="n">blur</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">blur</span><span class="p">,</span> <span class="n">dc</span><span class="o">.</span><span class="n">blur</span><span class="p">)</span>
+    <span class="n">dc</span><span class="o">.</span><span class="n">blur</span> <span class="o">=</span> <span class="n">blur</span>
+
+    <span class="c1"># f' is a real number that is added to the normal scattering factor</span>
+    <span class="k">for</span> <span class="n">element</span><span class="p">,</span> <span class="p">(</span><span class="n">f_prime</span><span class="p">,</span> <span class="n">_</span><span class="p">)</span> <span class="ow">in</span> <span class="n">factors</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">dc</span><span class="o">.</span><span class="n">addends</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">f_prime</span><span class="p">)</span>
+
+    <span class="c1"># Sum the density of all models. put_model_density_on_grid() can't be used here,</span>
+    <span class="c1"># because it clears the grid on every call.</span>
+    <span class="n">dc</span><span class="o">.</span><span class="n">initialize_grid</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">st</span><span class="p">:</span>
+        <span class="n">dc</span><span class="o">.</span><span class="n">add_model_density_to_grid</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+    <span class="n">dc</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">symmetrize_sum</span><span class="p">()</span>
+
+    <span class="n">num_models</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">st</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">num_models</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="c1"># Scale grid by 1 / num_models to get the average density</span>
+        <span class="n">grid_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">dc</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">grid_array</span> <span class="o">*=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">num_models</span>
+
+    <span class="c1"># Perform FFT to reciprocal space</span>
+    <span class="n">f_phi</span> <span class="o">=</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">transform_map_to_f_phi</span><span class="p">(</span><span class="n">dc</span><span class="o">.</span><span class="n">grid</span><span class="p">)</span>
+
+    <span class="c1"># Get the asymmetric unit data</span>
+    <span class="n">asu_data</span> <span class="o">=</span> <span class="n">f_phi</span><span class="o">.</span><span class="n">prepare_asu_data</span><span class="p">(</span><span class="n">d_min</span><span class="p">,</span> <span class="n">unblur</span><span class="o">=</span><span class="n">dc</span><span class="o">.</span><span class="n">blur</span><span class="p">)</span>
+
+    <span class="kn">import</span><span class="w"> </span><span class="nn">reciprocalspaceship</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rs</span>
+
+    <span class="c1"># Extract Miller indices and complex structure factors</span>
+    <span class="n">hkl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">asu_data</span><span class="o">.</span><span class="n">miller_array</span><span class="p">)</span>
+    <span class="n">values_p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">asu_data</span><span class="o">.</span><span class="n">value_array</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+    <span class="c1"># f'' is imaginary, so its contribution is calculated from a second density map, which</span>
+    <span class="c1"># reuses the grid. F(h) = A + iB, and the complex conjugate of F(-h) is A - iB.</span>
+    <span class="n">values_b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">values_p</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">f_double_prime</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">f_double_prime</span> <span class="ow">in</span> <span class="n">factors</span><span class="o">.</span><span class="n">values</span><span class="p">()):</span>
+        <span class="n">values_p</span> <span class="o">=</span> <span class="n">values_p</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="n">f_double_primes</span> <span class="o">=</span> <span class="p">{</span><span class="n">element</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">element</span><span class="p">,</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span> <span class="ow">in</span> <span class="n">factors</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+        <span class="n">dc</span><span class="o">.</span><span class="n">initialize_grid</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">st</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">cra</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
+                <span class="n">value</span> <span class="o">=</span> <span class="n">f_double_primes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">cra</span><span class="o">.</span><span class="n">atom</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">value</span><span class="p">:</span>
+                    <span class="n">dc</span><span class="o">.</span><span class="n">add_c_contribution_to_grid</span><span class="p">(</span><span class="n">cra</span><span class="o">.</span><span class="n">atom</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+        <span class="n">dc</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">symmetrize_sum</span><span class="p">()</span>
+        <span class="n">f_phi_b</span> <span class="o">=</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">transform_map_to_f_phi</span><span class="p">(</span><span class="n">dc</span><span class="o">.</span><span class="n">grid</span><span class="p">)</span>
+        <span class="n">values_b</span> <span class="o">=</span> <span class="n">f_phi_b</span><span class="o">.</span><span class="n">prepare_asu_data</span><span class="p">(</span><span class="n">d_min</span><span class="p">,</span> <span class="n">unblur</span><span class="o">=</span><span class="n">dc</span><span class="o">.</span><span class="n">blur</span><span class="p">)</span><span class="o">.</span><span class="n">value_array</span> <span class="o">/</span> <span class="n">num_models</span>
+
+    <span class="k">if</span> <span class="n">use_bulk_solvent</span><span class="p">:</span>
+        <span class="c1"># Calculate bulk solvent mask. The Refmac radii agree better with experimental data</span>
+        <span class="c1"># at low resolution than plain van der Waals radii (see docs/validation.md).</span>
+        <span class="n">masker</span> <span class="o">=</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">SolventMasker</span><span class="p">(</span><span class="n">gemmi</span><span class="o">.</span><span class="n">AtomicRadiiSet</span><span class="o">.</span><span class="n">Refmac</span><span class="p">)</span>
+        <span class="n">mask_grid</span> <span class="o">=</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">FloatGrid</span><span class="p">(</span><span class="n">dc</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">nu</span><span class="p">,</span> <span class="n">dc</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">nv</span><span class="p">,</span> <span class="n">dc</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">nw</span><span class="p">)</span>
+        <span class="n">mask_grid</span><span class="o">.</span><span class="n">set_unit_cell</span><span class="p">(</span><span class="n">dc</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">unit_cell</span><span class="p">)</span>
+        <span class="n">mask_grid</span><span class="o">.</span><span class="n">spacegroup</span> <span class="o">=</span> <span class="n">dc</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">spacegroup</span>
+
+        <span class="n">mask_array_total</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">mask_grid</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+
+        <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">st</span><span class="p">:</span>
+            <span class="n">masker</span><span class="o">.</span><span class="n">put_mask_on_float_grid</span><span class="p">(</span><span class="n">mask_grid</span><span class="p">,</span> <span class="n">model</span><span class="p">)</span>
+            <span class="n">mask_array_total</span> <span class="o">+=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">mask_grid</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">num_models</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">mask_array_total</span> <span class="o">*=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">num_models</span>
+
+        <span class="n">np</span><span class="o">.</span><span class="n">copyto</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">mask_grid</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="n">mask_array_total</span><span class="p">)</span>
+
+        <span class="n">f_phi_m</span> <span class="o">=</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">transform_map_to_f_phi</span><span class="p">(</span><span class="n">mask_grid</span><span class="p">)</span>
+        <span class="n">asu_data_m</span> <span class="o">=</span> <span class="n">f_phi_m</span><span class="o">.</span><span class="n">prepare_asu_data</span><span class="p">(</span><span class="n">d_min</span><span class="p">)</span>
+        <span class="n">values_m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">asu_data_m</span><span class="o">.</span><span class="n">value_array</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">values_m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">values_p</span><span class="p">)</span>
+
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Spacegroup: </span><span class="si">{</span><span class="n">sg</span><span class="o">.</span><span class="n">hm</span><span class="si">}</span><span class="s2">, Cell: </span><span class="si">{</span><span class="n">st</span><span class="o">.</span><span class="n">cell</span><span class="o">.</span><span class="n">a</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">st</span><span class="o">.</span><span class="n">cell</span><span class="o">.</span><span class="n">b</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">st</span><span class="o">.</span><span class="n">cell</span><span class="o">.</span><span class="n">c</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Generated </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">hkl</span><span class="p">)</span><span class="si">}</span><span class="s2"> reflections"</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">use_bulk_solvent</span><span class="p">:</span>
+        <span class="c1"># Compute dHKL using a temporary DataSet</span>
+        <span class="n">ds_temp</span> <span class="o">=</span> <span class="n">rs</span><span class="o">.</span><span class="n">DataSet</span><span class="p">(</span>
+            <span class="p">{</span><span class="s2">"H"</span><span class="p">:</span> <span class="n">hkl</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"K"</span><span class="p">:</span> <span class="n">hkl</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">"L"</span><span class="p">:</span> <span class="n">hkl</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]},</span> <span class="n">spacegroup</span><span class="o">=</span><span class="n">sg</span><span class="p">,</span> <span class="n">cell</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">cell</span>
+        <span class="p">)</span>
+        <span class="n">ds_temp</span><span class="o">.</span><span class="n">compute_dHKL</span><span class="p">(</span><span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">d_star_sq</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="n">ds_temp</span><span class="p">[</span><span class="s2">"dHKL"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="n">solvent_scale</span> <span class="o">=</span> <span class="n">k_sol</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">b_sol</span> <span class="o">/</span> <span class="mf">4.0</span> <span class="o">*</span> <span class="n">d_star_sq</span><span class="p">)</span>
+        <span class="n">values_total</span> <span class="o">=</span> <span class="n">values_p</span> <span class="o">+</span> <span class="n">solvent_scale</span> <span class="o">*</span> <span class="n">values_m</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">values_total</span> <span class="o">=</span> <span class="n">values_p</span>
+
+    <span class="c1"># Create the final reciprocalspaceship DataSet</span>
+    <span class="n">ds</span> <span class="o">=</span> <span class="n">rs</span><span class="o">.</span><span class="n">DataSet</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"H"</span><span class="p">:</span> <span class="n">hkl</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span>
+            <span class="s2">"K"</span><span class="p">:</span> <span class="n">hkl</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span>
+            <span class="s2">"L"</span><span class="p">:</span> <span class="n">hkl</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">],</span>
+            <span class="s2">"FC"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">values_total</span><span class="p">),</span>
+            <span class="s2">"PHIC"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">angle</span><span class="p">(</span><span class="n">values_total</span><span class="p">,</span> <span class="n">deg</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="p">},</span>
+        <span class="n">spacegroup</span><span class="o">=</span><span class="n">sg</span><span class="p">,</span>
+        <span class="n">cell</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">cell</span><span class="p">,</span>
+        <span class="n">merged</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">anomalous</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">sign</span><span class="p">,</span> <span class="n">values</span> <span class="ow">in</span> <span class="p">(</span>
+            <span class="p">(</span><span class="s2">"(+)"</span><span class="p">,</span> <span class="n">values_total</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">values_b</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"(-)"</span><span class="p">,</span> <span class="n">values_total</span> <span class="o">-</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">values_b</span><span class="p">),</span>
+        <span class="p">):</span>
+            <span class="n">ds</span><span class="p">[</span><span class="sa">f</span><span class="s2">"FC</span><span class="si">{</span><span class="n">sign</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+            <span class="n">ds</span><span class="p">[</span><span class="sa">f</span><span class="s2">"PHIC</span><span class="si">{</span><span class="n">sign</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">angle</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">deg</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">ds</span><span class="o">.</span><span class="n">wavelength</span> <span class="o">=</span> <span class="n">wavelength</span>
+
+    <span class="c1"># Assign appropriate MTZ datatypes (e.g. 'F' for amplitudes, 'P' for phases)</span>
+    <span class="n">ds</span><span class="o">.</span><span class="n">infer_mtz_dtypes</span><span class="p">(</span><span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="c1"># Set the dataset as the index (H, K, L)</span>
+    <span class="n">ds</span><span class="o">.</span><span class="n">set_index</span><span class="p">([</span><span class="s2">"H"</span><span class="p">,</span> <span class="s2">"K"</span><span class="p">,</span> <span class="s2">"L"</span><span class="p">],</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">anomalous</span><span class="p">:</span>
+        <span class="c1"># Centric Friedel mates are equivalent by symmetry. Remove rounding differences.</span>
+        <span class="n">centric</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">label_centrics</span><span class="p">()[</span><span class="s2">"CENTRIC"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="n">ds</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">centric</span><span class="p">,</span> <span class="s2">"FC(-)"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">centric</span><span class="p">,</span> <span class="s2">"FC(+)"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+
+    <span class="k">return</span> <span class="n">ds</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="synth_xtal.simulator.place_in_unit_cell" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">place_in_unit_cell</span><span class="p">(</span><span class="n">structure</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="mf">10.0</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return a copy of a model, shifted into a new P 1 unit cell if it has none.</p>
+<p>calculate_structure_factors() does the same with models that have no unit cell. Use
+this function to get the shifted model, which overlays on maps calculated from the
+structure factors. A model that already has a unit cell is returned unchanged.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>structure</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | <span title="os.PathLike">PathLike</span>[<span title="str">str</span>] | <span title="gemmi.Structure">Structure</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A gemmi Structure, which is not modified, or the path to a PDB or
+mmCIF file.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>margin</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Padding in Angstroms around the model.</p>
+              </div>
+            </td>
+            <td>
+                  <code>10.0</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="gemmi.Structure">Structure</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The model in its unit cell.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If the structure has no atoms.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>synth_xtal/simulator.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">place_in_unit_cell</span><span class="p">(</span>
+    <span class="n">structure</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">Structure</span><span class="p">,</span> <span class="n">margin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">10.0</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">Structure</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return a copy of a model, shifted into a new P 1 unit cell if it has none.</span>
+
+<span class="sd">    calculate_structure_factors() does the same with models that have no unit cell. Use</span>
+<span class="sd">    this function to get the shifted model, which overlays on maps calculated from the</span>
+<span class="sd">    structure factors. A model that already has a unit cell is returned unchanged.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        structure: A gemmi Structure, which is not modified, or the path to a PDB or</span>
+<span class="sd">            mmCIF file.</span>
+<span class="sd">        margin: Padding in Angstroms around the model.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The model in its unit cell.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If the structure has no atoms.</span>
+<span class="sd">    """</span>
+    <span class="n">st</span><span class="p">,</span> <span class="n">source</span> <span class="o">=</span> <span class="n">_load_structure</span><span class="p">(</span><span class="n">structure</span><span class="p">)</span>
+    <span class="n">_add_missing_unit_cell</span><span class="p">(</span><span class="n">st</span><span class="p">,</span> <span class="n">margin</span><span class="p">,</span> <span class="n">source</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">st</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="synth_xtal.simulator.simulate_diffraction" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">simulate_diffraction</span><span class="p">(</span><span class="n">input_pdb</span><span class="p">,</span> <span class="n">output_mtz</span><span class="p">,</span> <span class="n">d_min</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">use_bulk_solvent</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">k_sol</span><span class="o">=</span><span class="mf">0.35</span><span class="p">,</span> <span class="n">b_sol</span><span class="o">=</span><span class="mf">45.0</span><span class="p">,</span> <span class="n">ignore_anisou</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">anomalous_factors</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Simulate an MTZ file containing structure factors from a PDB model.</p>
+<p>This writes the result of calculate_structure_factors() to a file. See there for
+details of the calculation.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>input_pdb</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Path to the input PDB or mmCIF file.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>output_mtz</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Path of the MTZ file to write (columns FC and PHIC, and those of the
+Friedel mates with anomalous scattering).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>d_min</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>High resolution limit in Angstroms.</p>
+              </div>
+            </td>
+            <td>
+                  <code>2.0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>margin</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Padding in Angstroms around the model when a unit cell is generated.</p>
+              </div>
+            </td>
+            <td>
+                  <code>10.0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>use_bulk_solvent</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Add a flat bulk solvent contribution.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>k_sol</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Bulk solvent scale factor.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.35</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>b_sol</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Bulk solvent B-factor.</p>
+              </div>
+            </td>
+            <td>
+                  <code>45.0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>ignore_anisou</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Use isotropic B-factors for every atom. By default, only
+tensors that are not positive definite are replaced, with a warning.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>wavelength</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>X-ray wavelength in Angstroms, to include anomalous scattering.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>anomalous_factors</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Mapping">Mapping</span>[<span title="str">str</span>, <span title="tuple">tuple</span>[<span title="float">float</span>, <span title="float">float</span>]] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Values of (f', f'') by element that replace calculated ones.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>synth_xtal/simulator.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">378</span>
+<span class="normal">379</span>
+<span class="normal">380</span>
+<span class="normal">381</span>
+<span class="normal">382</span>
+<span class="normal">383</span>
+<span class="normal">384</span>
+<span class="normal">385</span>
+<span class="normal">386</span>
+<span class="normal">387</span>
+<span class="normal">388</span>
+<span class="normal">389</span>
+<span class="normal">390</span>
+<span class="normal">391</span>
+<span class="normal">392</span>
+<span class="normal">393</span>
+<span class="normal">394</span>
+<span class="normal">395</span>
+<span class="normal">396</span>
+<span class="normal">397</span>
+<span class="normal">398</span>
+<span class="normal">399</span>
+<span class="normal">400</span>
+<span class="normal">401</span>
+<span class="normal">402</span>
+<span class="normal">403</span>
+<span class="normal">404</span>
+<span class="normal">405</span>
+<span class="normal">406</span>
+<span class="normal">407</span>
+<span class="normal">408</span>
+<span class="normal">409</span>
+<span class="normal">410</span>
+<span class="normal">411</span>
+<span class="normal">412</span>
+<span class="normal">413</span>
+<span class="normal">414</span>
+<span class="normal">415</span>
+<span class="normal">416</span>
+<span class="normal">417</span>
+<span class="normal">418</span>
+<span class="normal">419</span>
+<span class="normal">420</span>
+<span class="normal">421</span>
+<span class="normal">422</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">simulate_diffraction</span><span class="p">(</span>
+    <span class="n">input_pdb</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">output_mtz</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">d_min</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span><span class="p">,</span>
+    <span class="n">margin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">10.0</span><span class="p">,</span>
+    <span class="n">use_bulk_solvent</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">k_sol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.35</span><span class="p">,</span>
+    <span class="n">b_sol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">45.0</span><span class="p">,</span>
+    <span class="n">ignore_anisou</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">wavelength</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">anomalous_factors</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Simulate an MTZ file containing structure factors from a PDB model.</span>
+
+<span class="sd">    This writes the result of calculate_structure_factors() to a file. See there for</span>
+<span class="sd">    details of the calculation.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        input_pdb: Path to the input PDB or mmCIF file.</span>
+<span class="sd">        output_mtz: Path of the MTZ file to write (columns FC and PHIC, and those of the</span>
+<span class="sd">            Friedel mates with anomalous scattering).</span>
+<span class="sd">        d_min: High resolution limit in Angstroms.</span>
+<span class="sd">        margin: Padding in Angstroms around the model when a unit cell is generated.</span>
+<span class="sd">        use_bulk_solvent: Add a flat bulk solvent contribution.</span>
+<span class="sd">        k_sol: Bulk solvent scale factor.</span>
+<span class="sd">        b_sol: Bulk solvent B-factor.</span>
+<span class="sd">        ignore_anisou: Use isotropic B-factors for every atom. By default, only</span>
+<span class="sd">            tensors that are not positive definite are replaced, with a warning.</span>
+<span class="sd">        wavelength: X-ray wavelength in Angstroms, to include anomalous scattering.</span>
+<span class="sd">        anomalous_factors: Values of (f', f'') by element that replace calculated ones.</span>
+<span class="sd">    """</span>
+    <span class="n">ds</span> <span class="o">=</span> <span class="n">calculate_structure_factors</span><span class="p">(</span>
+        <span class="n">input_pdb</span><span class="p">,</span>
+        <span class="n">d_min</span><span class="o">=</span><span class="n">d_min</span><span class="p">,</span>
+        <span class="n">margin</span><span class="o">=</span><span class="n">margin</span><span class="p">,</span>
+        <span class="n">use_bulk_solvent</span><span class="o">=</span><span class="n">use_bulk_solvent</span><span class="p">,</span>
+        <span class="n">k_sol</span><span class="o">=</span><span class="n">k_sol</span><span class="p">,</span>
+        <span class="n">b_sol</span><span class="o">=</span><span class="n">b_sol</span><span class="p">,</span>
+        <span class="n">ignore_anisou</span><span class="o">=</span><span class="n">ignore_anisou</span><span class="p">,</span>
+        <span class="n">wavelength</span><span class="o">=</span><span class="n">wavelength</span><span class="p">,</span>
+        <span class="n">anomalous_factors</span><span class="o">=</span><span class="n">anomalous_factors</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">ds</span><span class="o">.</span><span class="n">write_mtz</span><span class="p">(</span><span class="n">output_mtz</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Simulation successful. MTZ written to </span><span class="si">{</span><span class="n">output_mtz</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="synth_xtal.simulator.calculate_bounding_box" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">calculate_bounding_box</span><span class="p">(</span><span class="n">structure</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Calculate the bounding box of a gemmi Structure.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>synth_xtal/simulator.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">calculate_bounding_box</span><span class="p">(</span><span class="n">structure</span><span class="p">:</span> <span class="n">gemmi</span><span class="o">.</span><span class="n">Structure</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Calculate the bounding box of a gemmi Structure."""</span>
+    <span class="n">min_pos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">)])</span>
+    <span class="n">max_pos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">),</span> <span class="o">-</span><span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">),</span> <span class="o">-</span><span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">)])</span>
+
+    <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">structure</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">chain</span> <span class="ow">in</span> <span class="n">model</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">residue</span> <span class="ow">in</span> <span class="n">chain</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">atom</span> <span class="ow">in</span> <span class="n">residue</span><span class="p">:</span>
+                    <span class="n">pos</span> <span class="o">=</span> <span class="n">atom</span><span class="o">.</span><span class="n">pos</span>
+                    <span class="n">arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">pos</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">pos</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">pos</span><span class="o">.</span><span class="n">z</span><span class="p">])</span>
+                    <span class="n">min_pos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">min_pos</span><span class="p">,</span> <span class="n">arr</span><span class="p">)</span>
+                    <span class="n">max_pos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">max_pos</span><span class="p">,</span> <span class="n">arr</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">min_pos</span><span class="p">,</span> <span class="n">max_pos</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="synth_xtal.observations"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="synth_xtal.observations.simulate_observations" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">simulate_observations</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">i_over_sigma</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">completeness</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">free_fraction</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">systematic_error</span><span class="o">=</span><span class="mf">0.03</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Simulate merged experimental data from calculated structure factors.</p>
+<p>The true intensity of each reflection is FC squared. Its variance has three parts:
+counting statistics of the signal, counting statistics of a constant background, and a
+systematic error proportional to the intensity. The number of counts is chosen to give
+the requested signal-to-noise ratio in the outer shell, which is the 10% of reflections
+with the highest resolution. Weak intensities can be negative, as in real data.
+Amplitudes are estimated from the noisy intensities with the French-Wilson method.</p>
+<p>If the data have the columns FC(+) and FC(-), from a calculation with anomalous
+scattering, the Friedel mates are simulated as separate measurements. Each has twice
+the variance of their mean, so i_over_sigma describes the mean, as without them.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>data</code>
+            </td>
+            <td>
+                  <code><span title="reciprocalspaceship.DataSet">DataSet</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Structure factors from calculate_structure_factors(). Not modified.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>i_over_sigma</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Mean of I/sigma(I) in the outer shell, before noise is added.</p>
+              </div>
+            </td>
+            <td>
+                  <code>2.0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>completeness</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Fraction of the reflections that are measured. The others are chosen
+at random, and have NaN (missing) values in the observed columns.</p>
+              </div>
+            </td>
+            <td>
+                  <code>1.0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>free_fraction</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Fraction of the reflections in the R-free test set.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.05</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>background</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Background counts, relative to the mean signal in the outer shell.</p>
+              </div>
+            </td>
+            <td>
+                  <code>10.0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>systematic_error</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Error proportional to the intensity. It limits I/sigma(I) for
+strong reflections to 1 / systematic_error.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.03</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>seed</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Seed for the random numbers. The same seed gives the same result. The noise,
+missing reflections and test set are drawn independently, so changing one of
+them does not affect the others.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="reciprocalspaceship.DataSet">DataSet</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A copy of the data with additional columns:</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="reciprocalspaceship.DataSet">DataSet</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <ul>
+<li>IMEAN and SIGIMEAN: observed intensity and its standard uncertainty</li>
+</ul>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="reciprocalspaceship.DataSet">DataSet</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <ul>
+<li>FP and SIGFP: observed amplitude and its standard uncertainty</li>
+</ul>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="reciprocalspaceship.DataSet">DataSet</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <ul>
+<li>FreeR_flag: 0 for the test set and 1 for the working set (CCP4 convention)</li>
+</ul>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="reciprocalspaceship.DataSet">DataSet</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>and with anomalous scattering, for both Friedel mates:</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="reciprocalspaceship.DataSet">DataSet</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <ul>
+<li>I(+), SIGI(+), I(-) and SIGI(-): observed intensities</li>
+</ul>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="reciprocalspaceship.DataSet">DataSet</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <ul>
+<li>F(+), SIGF(+), F(-) and SIGF(-): observed amplitudes</li>
+</ul>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="reciprocalspaceship.DataSet">DataSet</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Centric reflections have the same values for both mates.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="reciprocalspaceship.DataSet">DataSet</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The observed values are on the same absolute scale as FC.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If a parameter is out of range, or i_over_sigma can't be reached.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>synth_xtal/observations.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span>
+<span class="normal">116</span>
+<span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span>
+<span class="normal">125</span>
+<span class="normal">126</span>
+<span class="normal">127</span>
+<span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span>
+<span class="normal">149</span>
+<span class="normal">150</span>
+<span class="normal">151</span>
+<span class="normal">152</span>
+<span class="normal">153</span>
+<span class="normal">154</span>
+<span class="normal">155</span>
+<span class="normal">156</span>
+<span class="normal">157</span>
+<span class="normal">158</span>
+<span class="normal">159</span>
+<span class="normal">160</span>
+<span class="normal">161</span>
+<span class="normal">162</span>
+<span class="normal">163</span>
+<span class="normal">164</span>
+<span class="normal">165</span>
+<span class="normal">166</span>
+<span class="normal">167</span>
+<span class="normal">168</span>
+<span class="normal">169</span>
+<span class="normal">170</span>
+<span class="normal">171</span>
+<span class="normal">172</span>
+<span class="normal">173</span>
+<span class="normal">174</span>
+<span class="normal">175</span>
+<span class="normal">176</span>
+<span class="normal">177</span>
+<span class="normal">178</span>
+<span class="normal">179</span>
+<span class="normal">180</span>
+<span class="normal">181</span>
+<span class="normal">182</span>
+<span class="normal">183</span>
+<span class="normal">184</span>
+<span class="normal">185</span>
+<span class="normal">186</span>
+<span class="normal">187</span>
+<span class="normal">188</span>
+<span class="normal">189</span>
+<span class="normal">190</span>
+<span class="normal">191</span>
+<span class="normal">192</span>
+<span class="normal">193</span>
+<span class="normal">194</span>
+<span class="normal">195</span>
+<span class="normal">196</span>
+<span class="normal">197</span>
+<span class="normal">198</span>
+<span class="normal">199</span>
+<span class="normal">200</span>
+<span class="normal">201</span>
+<span class="normal">202</span>
+<span class="normal">203</span>
+<span class="normal">204</span>
+<span class="normal">205</span>
+<span class="normal">206</span>
+<span class="normal">207</span>
+<span class="normal">208</span>
+<span class="normal">209</span>
+<span class="normal">210</span>
+<span class="normal">211</span>
+<span class="normal">212</span>
+<span class="normal">213</span>
+<span class="normal">214</span>
+<span class="normal">215</span>
+<span class="normal">216</span>
+<span class="normal">217</span>
+<span class="normal">218</span>
+<span class="normal">219</span>
+<span class="normal">220</span>
+<span class="normal">221</span>
+<span class="normal">222</span>
+<span class="normal">223</span>
+<span class="normal">224</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">simulate_observations</span><span class="p">(</span>
+    <span class="n">data</span><span class="p">:</span> <span class="n">rs</span><span class="o">.</span><span class="n">DataSet</span><span class="p">,</span>
+    <span class="n">i_over_sigma</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span><span class="p">,</span>
+    <span class="n">completeness</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+    <span class="n">free_fraction</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.05</span><span class="p">,</span>
+    <span class="n">background</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">10.0</span><span class="p">,</span>
+    <span class="n">systematic_error</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.03</span><span class="p">,</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">rs</span><span class="o">.</span><span class="n">DataSet</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Simulate merged experimental data from calculated structure factors.</span>
+
+<span class="sd">    The true intensity of each reflection is FC squared. Its variance has three parts:</span>
+<span class="sd">    counting statistics of the signal, counting statistics of a constant background, and a</span>
+<span class="sd">    systematic error proportional to the intensity. The number of counts is chosen to give</span>
+<span class="sd">    the requested signal-to-noise ratio in the outer shell, which is the 10% of reflections</span>
+<span class="sd">    with the highest resolution. Weak intensities can be negative, as in real data.</span>
+<span class="sd">    Amplitudes are estimated from the noisy intensities with the French-Wilson method.</span>
+
+<span class="sd">    If the data have the columns FC(+) and FC(-), from a calculation with anomalous</span>
+<span class="sd">    scattering, the Friedel mates are simulated as separate measurements. Each has twice</span>
+<span class="sd">    the variance of their mean, so i_over_sigma describes the mean, as without them.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        data: Structure factors from calculate_structure_factors(). Not modified.</span>
+<span class="sd">        i_over_sigma: Mean of I/sigma(I) in the outer shell, before noise is added.</span>
+<span class="sd">        completeness: Fraction of the reflections that are measured. The others are chosen</span>
+<span class="sd">            at random, and have NaN (missing) values in the observed columns.</span>
+<span class="sd">        free_fraction: Fraction of the reflections in the R-free test set.</span>
+<span class="sd">        background: Background counts, relative to the mean signal in the outer shell.</span>
+<span class="sd">        systematic_error: Error proportional to the intensity. It limits I/sigma(I) for</span>
+<span class="sd">            strong reflections to 1 / systematic_error.</span>
+<span class="sd">        seed: Seed for the random numbers. The same seed gives the same result. The noise,</span>
+<span class="sd">            missing reflections and test set are drawn independently, so changing one of</span>
+<span class="sd">            them does not affect the others.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        A copy of the data with additional columns:</span>
+
+<span class="sd">        - IMEAN and SIGIMEAN: observed intensity and its standard uncertainty</span>
+<span class="sd">        - FP and SIGFP: observed amplitude and its standard uncertainty</span>
+<span class="sd">        - FreeR_flag: 0 for the test set and 1 for the working set (CCP4 convention)</span>
+
+<span class="sd">        and with anomalous scattering, for both Friedel mates:</span>
+
+<span class="sd">        - I(+), SIGI(+), I(-) and SIGI(-): observed intensities</span>
+<span class="sd">        - F(+), SIGF(+), F(-) and SIGF(-): observed amplitudes</span>
+
+<span class="sd">        Centric reflections have the same values for both mates.</span>
+<span class="sd">        The observed values are on the same absolute scale as FC.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If a parameter is out of range, or i_over_sigma can't be reached.</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">reciprocalspaceship</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rs</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">i_over_sigma</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"i_over_sigma must be positive, not </span><span class="si">{</span><span class="n">i_over_sigma</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">completeness</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"completeness must be above 0 and at most 1, not </span><span class="si">{</span><span class="n">completeness</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">free_fraction</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"free_fraction must be at least 0 and below 1, not </span><span class="si">{</span><span class="n">free_fraction</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">background</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"background can't be negative: </span><span class="si">{</span><span class="n">background</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">systematic_error</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"systematic_error can't be negative: </span><span class="si">{</span><span class="n">systematic_error</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">noise_seed</span><span class="p">,</span> <span class="n">missing_seed</span><span class="p">,</span> <span class="n">free_seed</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">SeedSequence</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span><span class="o">.</span><span class="n">spawn</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+
+    <span class="n">anomalous</span> <span class="o">=</span> <span class="s2">"FC(+)"</span> <span class="ow">in</span> <span class="n">data</span> <span class="ow">and</span> <span class="s2">"FC(-)"</span> <span class="ow">in</span> <span class="n">data</span>
+    <span class="k">if</span> <span class="n">anomalous</span><span class="p">:</span>
+        <span class="n">mates</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">data</span><span class="p">[</span><span class="sa">f</span><span class="s2">"FC</span><span class="si">{</span><span class="n">sign</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="k">for</span> <span class="n">sign</span> <span class="ow">in</span> <span class="n">SIGNS</span><span class="p">])</span>
+        <span class="n">intensity</span> <span class="o">=</span> <span class="n">mates</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">intensity</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"FC"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+    <span class="n">d_spacing</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">compute_dHKL</span><span class="p">()[</span><span class="s2">"dHKL"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="n">outer</span> <span class="o">=</span> <span class="n">d_spacing</span> <span class="o">&lt;=</span> <span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">d_spacing</span><span class="p">,</span> <span class="n">OUTER_SHELL</span><span class="p">)</span>
+
+    <span class="c1"># Work in counts, then return to the scale of the input</span>
+    <span class="n">scale</span> <span class="o">=</span> <span class="n">_count_scale</span><span class="p">(</span><span class="n">intensity</span><span class="p">,</span> <span class="n">outer</span><span class="p">,</span> <span class="n">i_over_sigma</span><span class="p">,</span> <span class="n">background</span><span class="p">,</span> <span class="n">systematic_error</span><span class="p">)</span>
+    <span class="n">background_counts</span> <span class="o">=</span> <span class="n">background</span> <span class="o">*</span> <span class="n">scale</span> <span class="o">*</span> <span class="n">intensity</span><span class="p">[</span><span class="n">outer</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">standard_error</span><span class="p">(</span><span class="n">true</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+        <span class="n">counts</span> <span class="o">=</span> <span class="n">scale</span> <span class="o">*</span> <span class="n">true</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">counts</span> <span class="o">+</span> <span class="n">background_counts</span> <span class="o">+</span> <span class="p">(</span><span class="n">systematic_error</span> <span class="o">*</span> <span class="n">counts</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">scale</span>
+
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">noise_seed</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">anomalous</span><span class="p">:</span>
+        <span class="c1"># The mean of two measurements with twice the variance has the requested error.</span>
+        <span class="c1"># Centric mates are equivalent, so they share a single measurement.</span>
+        <span class="n">centric</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">label_centrics</span><span class="p">()[</span><span class="s2">"CENTRIC"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="n">mate_sigma</span> <span class="o">=</span> <span class="n">standard_error</span><span class="p">(</span><span class="n">mates</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">centric</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+        <span class="n">noise</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">(</span><span class="n">mates</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+        <span class="n">noise</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">centric</span><span class="p">]</span> <span class="o">=</span> <span class="n">noise</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">centric</span><span class="p">]</span>
+        <span class="n">mate_observed</span> <span class="o">=</span> <span class="n">mates</span> <span class="o">+</span> <span class="n">mate_sigma</span> <span class="o">*</span> <span class="n">noise</span>
+        <span class="n">observed</span> <span class="o">=</span> <span class="n">mate_observed</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">sigma</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">centric</span><span class="p">,</span> <span class="n">mate_sigma</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="n">mate_sigma</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">sigma</span> <span class="o">=</span> <span class="n">standard_error</span><span class="p">(</span><span class="n">intensity</span><span class="p">)</span>
+        <span class="n">observed</span> <span class="o">=</span> <span class="n">intensity</span> <span class="o">+</span> <span class="n">sigma</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
+
+    <span class="c1"># Rank random numbers, so that the completeness is exact</span>
+    <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">missing_seed</span><span class="p">)</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
+    <span class="n">missing</span> <span class="o">=</span> <span class="n">order</span> <span class="o">&gt;=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">completeness</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)))</span>
+    <span class="n">observed</span><span class="p">[</span><span class="n">missing</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+    <span class="n">sigma</span><span class="p">[</span><span class="n">missing</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+
+    <span class="n">result</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_columns</span><span class="p">(</span><span class="n">columns</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="n">dtypes</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">for</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">column</span><span class="p">),</span> <span class="n">dtype</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">columns</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">dtypes</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+            <span class="n">result</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">rs</span><span class="o">.</span><span class="n">DataSeries</span><span class="p">(</span><span class="n">column</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+
+    <span class="n">amplitude</span><span class="p">,</span> <span class="n">amplitude_sigma</span> <span class="o">=</span> <span class="n">_french_wilson</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">observed</span><span class="p">[</span><span class="kc">None</span><span class="p">],</span> <span class="n">sigma</span><span class="p">[</span><span class="kc">None</span><span class="p">])</span>
+    <span class="n">add_columns</span><span class="p">({</span><span class="s2">"IMEAN"</span><span class="p">:</span> <span class="n">observed</span><span class="p">,</span> <span class="s2">"SIGIMEAN"</span><span class="p">:</span> <span class="n">sigma</span><span class="p">},</span> <span class="s2">"JQ"</span><span class="p">)</span>
+    <span class="n">add_columns</span><span class="p">({</span><span class="s2">"FP"</span><span class="p">:</span> <span class="n">amplitude</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"SIGFP"</span><span class="p">:</span> <span class="n">amplitude_sigma</span><span class="p">[</span><span class="mi">0</span><span class="p">]},</span> <span class="s2">"FQ"</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">anomalous</span><span class="p">:</span>
+        <span class="n">mate_observed</span><span class="p">[:,</span> <span class="n">missing</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+        <span class="n">mate_sigma</span><span class="p">[:,</span> <span class="n">missing</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+        <span class="n">mate_amplitude</span><span class="p">,</span> <span class="n">mate_amplitude_sigma</span> <span class="o">=</span> <span class="n">_french_wilson</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">mate_observed</span><span class="p">,</span> <span class="n">mate_sigma</span><span class="p">)</span>
+        <span class="n">mate_amplitude</span><span class="p">[:,</span> <span class="n">centric</span><span class="p">]</span> <span class="o">=</span> <span class="n">amplitude</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">centric</span><span class="p">]</span>
+        <span class="n">mate_amplitude_sigma</span><span class="p">[:,</span> <span class="n">centric</span><span class="p">]</span> <span class="o">=</span> <span class="n">amplitude_sigma</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">centric</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">sign</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">SIGNS</span><span class="p">):</span>
+            <span class="n">add_columns</span><span class="p">({</span><span class="sa">f</span><span class="s2">"I</span><span class="si">{</span><span class="n">sign</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="n">mate_observed</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"SIGI</span><span class="si">{</span><span class="n">sign</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="n">mate_sigma</span><span class="p">[</span><span class="n">i</span><span class="p">]},</span> <span class="s2">"KM"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">sign</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">SIGNS</span><span class="p">):</span>
+            <span class="n">add_columns</span><span class="p">(</span>
+                <span class="p">{</span><span class="sa">f</span><span class="s2">"F</span><span class="si">{</span><span class="n">sign</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="n">mate_amplitude</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"SIGF</span><span class="si">{</span><span class="n">sign</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="n">mate_amplitude_sigma</span><span class="p">[</span><span class="n">i</span><span class="p">]},</span> <span class="s2">"GL"</span>
+            <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">rs</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">add_rfree</span><span class="p">(</span>
+        <span class="n">result</span><span class="p">,</span>
+        <span class="n">fraction</span><span class="o">=</span><span class="n">free_fraction</span><span class="p">,</span>
+        <span class="n">ccp4_convention</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">seed</span><span class="o">=</span><span class="n">free_seed</span><span class="p">,</span>  <span class="c1"># type: ignore[arg-type]</span>
+    <span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="synth_xtal.cli"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="synth_xtal.cli.main" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">main</span><span class="p">()</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>synth_xtal/cli.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 10</span>
+<span class="normal"> 11</span>
+<span class="normal"> 12</span>
+<span class="normal"> 13</span>
+<span class="normal"> 14</span>
+<span class="normal"> 15</span>
+<span class="normal"> 16</span>
+<span class="normal"> 17</span>
+<span class="normal"> 18</span>
+<span class="normal"> 19</span>
+<span class="normal"> 20</span>
+<span class="normal"> 21</span>
+<span class="normal"> 22</span>
+<span class="normal"> 23</span>
+<span class="normal"> 24</span>
+<span class="normal"> 25</span>
+<span class="normal"> 26</span>
+<span class="normal"> 27</span>
+<span class="normal"> 28</span>
+<span class="normal"> 29</span>
+<span class="normal"> 30</span>
+<span class="normal"> 31</span>
+<span class="normal"> 32</span>
+<span class="normal"> 33</span>
+<span class="normal"> 34</span>
+<span class="normal"> 35</span>
+<span class="normal"> 36</span>
+<span class="normal"> 37</span>
+<span class="normal"> 38</span>
+<span class="normal"> 39</span>
+<span class="normal"> 40</span>
+<span class="normal"> 41</span>
+<span class="normal"> 42</span>
+<span class="normal"> 43</span>
+<span class="normal"> 44</span>
+<span class="normal"> 45</span>
+<span class="normal"> 46</span>
+<span class="normal"> 47</span>
+<span class="normal"> 48</span>
+<span class="normal"> 49</span>
+<span class="normal"> 50</span>
+<span class="normal"> 51</span>
+<span class="normal"> 52</span>
+<span class="normal"> 53</span>
+<span class="normal"> 54</span>
+<span class="normal"> 55</span>
+<span class="normal"> 56</span>
+<span class="normal"> 57</span>
+<span class="normal"> 58</span>
+<span class="normal"> 59</span>
+<span class="normal"> 60</span>
+<span class="normal"> 61</span>
+<span class="normal"> 62</span>
+<span class="normal"> 63</span>
+<span class="normal"> 64</span>
+<span class="normal"> 65</span>
+<span class="normal"> 66</span>
+<span class="normal"> 67</span>
+<span class="normal"> 68</span>
+<span class="normal"> 69</span>
+<span class="normal"> 70</span>
+<span class="normal"> 71</span>
+<span class="normal"> 72</span>
+<span class="normal"> 73</span>
+<span class="normal"> 74</span>
+<span class="normal"> 75</span>
+<span class="normal"> 76</span>
+<span class="normal"> 77</span>
+<span class="normal"> 78</span>
+<span class="normal"> 79</span>
+<span class="normal"> 80</span>
+<span class="normal"> 81</span>
+<span class="normal"> 82</span>
+<span class="normal"> 83</span>
+<span class="normal"> 84</span>
+<span class="normal"> 85</span>
+<span class="normal"> 86</span>
+<span class="normal"> 87</span>
+<span class="normal"> 88</span>
+<span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span>
+<span class="normal">116</span>
+<span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span>
+<span class="normal">125</span>
+<span class="normal">126</span>
+<span class="normal">127</span>
+<span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span>
+        <span class="n">prog</span><span class="o">=</span><span class="s2">"synth-xtal"</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Simulate X-ray crystallography diffraction data from atomic models."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--version"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"version"</span><span class="p">,</span> <span class="n">version</span><span class="o">=</span><span class="sa">f</span><span class="s2">"%(prog)s </span><span class="si">{</span><span class="n">__version__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"input"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Input PDB or mmCIF file."</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"-o"</span><span class="p">,</span> <span class="s2">"--output"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Output MTZ file path."</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"-d"</span><span class="p">,</span>
+        <span class="s2">"--resolution"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"High resolution limit in Ångströms (default: 2.0)."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--margin"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Margin in Ångströms for the unit cell bounding box if PDB lacks cell (default: 10.0)."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--bulk-solvent"</span><span class="p">,</span>
+        <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Enable flat bulk solvent modeling."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--k-sol"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="mf">0.35</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Bulk solvent scale factor (default: 0.35)."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--b-sol"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="mf">45.0</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Bulk solvent B-factor (default: 45.0)."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--ignore-anisou"</span><span class="p">,</span>
+        <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Ignore all ANISOU records and use isotropic B-factors."</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">group</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">add_argument_group</span><span class="p">(</span>
+        <span class="s2">"anomalous scattering"</span><span class="p">,</span> <span class="s2">"Add columns with separate values for Friedel mates."</span>
+    <span class="p">)</span>
+    <span class="n">group</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--wavelength"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"X-ray wavelength in Ångströms, used to calculate f' and f'' of every element."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">group</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--anomalous-factors"</span><span class="p">,</span>
+        <span class="n">nargs</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+        <span class="n">action</span><span class="o">=</span><span class="s2">"append"</span><span class="p">,</span>
+        <span class="n">metavar</span><span class="o">=</span><span class="p">(</span><span class="s2">"ELEMENT"</span><span class="p">,</span> <span class="s2">"F_PRIME"</span><span class="p">,</span> <span class="s2">"F_DOUBLE_PRIME"</span><span class="p">),</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Set f' and f'' of an element, for example: Se -8.0 4.5. Can be repeated."</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">group</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">add_argument_group</span><span class="p">(</span>
+        <span class="s2">"simulated observations"</span><span class="p">,</span> <span class="s2">"Add noisy intensities and amplitudes, and R-free flags."</span>
+    <span class="p">)</span>
+    <span class="n">group</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--observations"</span><span class="p">,</span>
+        <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Add columns with simulated experimental data. Needed for the options below."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">group</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--i-over-sigma"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Mean I/sigma(I) in the outer resolution shell (default: 2.0)."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">group</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--completeness"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Fraction of the reflections that are measured (default: 1.0)."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">group</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--free-fraction"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Fraction of the reflections in the R-free test set (default: 0.05)."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">group</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--systematic-error"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Error proportional to the intensity (default: 0.03). Lower it for weak anomalous "</span>
+        <span class="s2">"signals."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">group</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--seed"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Seed for the random numbers, to get the same result every time."</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
+
+    <span class="n">names</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"i_over_sigma"</span><span class="p">,</span> <span class="s2">"completeness"</span><span class="p">,</span> <span class="s2">"free_fraction"</span><span class="p">,</span> <span class="s2">"systematic_error"</span><span class="p">,</span> <span class="s2">"seed"</span><span class="p">)</span>
+    <span class="n">observation_options</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">names</span> <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">}</span>
+    <span class="k">if</span> <span class="n">observation_options</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">args</span><span class="o">.</span><span class="n">observations</span><span class="p">:</span>
+        <span class="n">option</span> <span class="o">=</span> <span class="s2">"--"</span> <span class="o">+</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">observation_options</span><span class="p">))</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"_"</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">)</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">option</span><span class="si">}</span><span class="s2"> needs --observations"</span><span class="p">)</span>
+
+    <span class="n">anomalous_factors</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">anomalous_factors</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">anomalous_factors</span> <span class="o">=</span> <span class="p">{</span><span class="n">e</span><span class="p">:</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">b</span><span class="p">))</span> <span class="k">for</span> <span class="n">e</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">args</span><span class="o">.</span><span class="n">anomalous_factors</span><span class="p">}</span>
+        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+            <span class="n">parser</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
+                <span class="s2">"--anomalous-factors needs an element and two numbers, such as Se -8.0 4.5"</span>
+            <span class="p">)</span>
+
+    <span class="c1"># The library only logs its progress. Show it to command-line users.</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">basicConfig</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">"</span><span class="si">%(message)s</span><span class="s2">"</span><span class="p">,</span> <span class="n">stream</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stdout</span><span class="p">)</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"synth_xtal"</span><span class="p">)</span><span class="o">.</span><span class="n">setLevel</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">options</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"d_min"</span><span class="p">:</span> <span class="n">args</span><span class="o">.</span><span class="n">resolution</span><span class="p">,</span>
+            <span class="s2">"margin"</span><span class="p">:</span> <span class="n">args</span><span class="o">.</span><span class="n">margin</span><span class="p">,</span>
+            <span class="s2">"use_bulk_solvent"</span><span class="p">:</span> <span class="n">args</span><span class="o">.</span><span class="n">bulk_solvent</span><span class="p">,</span>
+            <span class="s2">"k_sol"</span><span class="p">:</span> <span class="n">args</span><span class="o">.</span><span class="n">k_sol</span><span class="p">,</span>
+            <span class="s2">"b_sol"</span><span class="p">:</span> <span class="n">args</span><span class="o">.</span><span class="n">b_sol</span><span class="p">,</span>
+            <span class="s2">"ignore_anisou"</span><span class="p">:</span> <span class="n">args</span><span class="o">.</span><span class="n">ignore_anisou</span><span class="p">,</span>
+            <span class="s2">"wavelength"</span><span class="p">:</span> <span class="n">args</span><span class="o">.</span><span class="n">wavelength</span><span class="p">,</span>
+            <span class="s2">"anomalous_factors"</span><span class="p">:</span> <span class="n">anomalous_factors</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">observations</span><span class="p">:</span>
+            <span class="n">ds</span> <span class="o">=</span> <span class="n">calculate_structure_factors</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">input</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
+            <span class="n">ds</span> <span class="o">=</span> <span class="n">simulate_observations</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="o">**</span><span class="n">observation_options</span><span class="p">)</span>
+            <span class="n">ds</span><span class="o">.</span><span class="n">write_mtz</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">output</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Simulated observations written to </span><span class="si">{</span><span class="n">args</span><span class="o">.</span><span class="n">output</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">simulate_diffraction</span><span class="p">(</span><span class="n">input_pdb</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">input</span><span class="p">,</span> <span class="n">output_mtz</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">output</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
+/* Shared by full pages and Material's instant navigation. */
+(() => {
+  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
+  if (window.mkdocsJupyterMathJax) return;
+
+  let loading;
+  let queue = Promise.resolve();
+  let previous = [];
+
+  const ready = async () => {
+    if (!loading) {
+      loading = (async () => {
+        let math = window.MathJax;
+        if (!math?.typesetPromise) {
+          const url = new URL(config.url, document.baseURI).href;
+          const existing = Array.from(document.scripts).find(script =>
+            script.src && (script.src === url || script.id === 'MathJax-script' ||
+              (/mathjax/i.test(script.src) &&
+               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
+          if (existing) {
+            if (!math?.startup?.promise) {
+              await new Promise((resolve, reject) => {
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', reject, { once: true });
+              });
+            }
+          } else {
+            // Keep site macros, delimiters and startup hooks when supplied.
+            const options = math || {};
+            window.MathJax = {
+              ...options,
+              loader: {
+                ...options.loader,
+                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
+              },
+              startup: { typeset: false, ...options.startup },
+              tex: {
+                tags: 'ams',
+                useLabelIds: true,
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                ...options.tex
+              }
+            };
+            await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = config.url;
+              script.id = 'MathJax-script';
+              script.async = true;
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+        }
+        math = window.MathJax;
+        await math.startup.promise;
+        return math;
+      })();
+    }
+    const math = await loading;
+    // A site owner can extend the v3 queue again on each navigation.
+    await math.startup.promise;
+    return math;
+  };
+
+  const unrendered = node => {
+    if (node.matches('mjx-container')) return [];
+    if (!node.querySelector('mjx-container')) return [node];
+    // In v3, scanning generated assistive MathML again produces nested output.
+    return Array.from(node.children).flatMap(unrendered);
+  };
+
+  const refresh = () => {
+    // A separate chain also serializes v3, without changing v4's startup promise.
+    queue = queue.then(async () => {
+      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
+      if (!notebooks.length && !previous.length) return;
+      if (notebooks.length === previous.length &&
+          notebooks.every((node, index) => node === previous[index])) return;
+      const math = await ready();
+      if (previous.length) {
+        math.typesetClear(previous);
+        math.texReset();
+      }
+      previous = notebooks.filter(node => node.isConnected);
+      const pending = previous.flatMap(unrendered);
+      if (pending.length) await math.typesetPromise(pending);
+    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
+    return queue;
+  };
+
+  window.mkdocsJupyterMathJax = { refresh };
+  const start = () => {
+    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
+    else refresh();
+  };
+  // Theme bundles and user-provided MathJax scripts can follow notebook content.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else start();
+})();
+
+</script>
+</body>
+</html>
