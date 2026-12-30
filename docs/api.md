@@ -3,6 +3,7 @@
 ::: synth_xtal.simulator
     options:
       members:
+        - calculate_structure_factors
         - simulate_diffraction
         - calculate_bounding_box
 

@@ -67,8 +67,22 @@ synth-xtal input.pdb -o simulated.mtz --margin 15.0
 ## Quick Start
 
 ### Python API
+`calculate_structure_factors` returns a `reciprocalspaceship.DataSet`, which works like a Pandas DataFrame:
+
 ```python
-from synth_xtal.simulator import simulate_diffraction
+from synth_xtal import calculate_structure_factors
+
+# Accepts a PDB or mmCIF file, or a gemmi.Structure
+ds = calculate_structure_factors("protein.cif", d_min=2.0, use_bulk_solvent=True)
+
+print(ds.head())  # Indexed by H, K, L, with amplitudes (FC) and phases in degrees (PHIC)
+ds.write_mtz("simulated_data.mtz")
+```
+
+To go straight from file to file, use `simulate_diffraction`:
+
+```python
+from synth_xtal import simulate_diffraction
 
 # Calculate MTZ from a PDB or mmCIF file
 simulate_diffraction(
@@ -76,6 +90,15 @@ simulate_diffraction(
     output_mtz="simulated_data.mtz",
     d_min=2.0
 )
+```
+
+The library reports progress through Python's `logging` module. To see it, run:
+
+```python
+import logging
+
+logging.basicConfig(format="%(message)s")
+logging.getLogger("synth_xtal").setLevel(logging.INFO)
 ```
 
 ## Tutorials
