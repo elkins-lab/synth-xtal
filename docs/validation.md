@@ -31,8 +31,8 @@ The table gives the Pearson correlation (CC) between $F_{calc}$ and $F_{obs}$, a
 |---|---|---|---|---|---|
 | No | Isotropic only | 0.936 | 0.184 | 0.752 | 0.258 |
 | No | Anisotropic (default) | 0.950 | 0.143 | 0.752 | 0.259 |
-| Yes | Isotropic only | 0.943 | 0.178 | 0.834 | 0.217 |
-| Yes | Anisotropic (default) | **0.957** | **0.137** | **0.838** | **0.216** |
+| Yes | Isotropic only | 0.945 | 0.176 | 0.875 | 0.187 |
+| Yes | Anisotropic (default) | **0.959** | **0.135** | **0.879** | **0.185** |
 
 There are 15,122 reflections in total and 352 with d > 5 Å.
 
@@ -41,9 +41,22 @@ There are 15,122 reflections in total and 352 with d > 5 Å.
 - Anisotropic displacement parameters improve the overall agreement.
 - The bulk solvent model improves the agreement at low resolution, as expected.
 
+### Choice of solvent radii
+
+The bulk solvent mask depends on the atomic radii. Three sets available in gemmi were compared on 11 structures: 1AKI, 193L, 1DPX, 1GWD, 1IEP, 2LZM, 3K0N, 3PTB, 4E3Y, 4LZT and 5E1N. Structure factors were calculated to 1.8 Å, or to the resolution of the structure if lower. The table gives the mean R-factor for reflections with d > 5 Å.
+
+| Radii | Mean R, d > 5 Å |
+|---|---|
+| No bulk solvent | 0.368 |
+| Van der Waals (used before 0.2.4) | 0.212 |
+| cctbx | 0.198 |
+| Refmac (default) | **0.192** |
+
+The Refmac radii gave a lower R-factor than the van der Waals radii for every structure. This comparison is not part of the test suite.
+
 ### Limitations
 
-- This is a single structure, and the model was refined against the same data. The comparison shows that the calculation is realistic, not that it can predict unseen data.
+- The models were refined against the same data. The comparison shows that the calculation is realistic, not that it can predict unseen data.
 - Refinement programs reach lower R-factors because they also fit the solvent parameters and an anisotropic scale.
 
 ## References
